@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T09:18:28Z",
+  "generated_at": "2026-11-30T11:03:15Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46389248919",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46405661080",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -21,20 +21,20 @@
       "JavaScript",
       "TypeScript"
     ],
-    "file_count": 101,
-    "test_file_count": 10,
+    "file_count": 102,
+    "test_file_count": 11,
     "zero_runtime_deps": true
   },
   "issues": {
     "open": 0,
-    "closed": 35,
-    "closed_by_agent": 1,
-    "closed_by_human": 34,
+    "closed": 34,
+    "closed_by_agent": 2,
+    "closed_by_human": 32,
     "closed_agent_assisted": 0,
-    "opened_by_agent": 1,
-    "fix_referenced": 32,
-    "doom_loop_ratio_7d": null,
-    "agent_resolution_share": 0.029
+    "opened_by_agent": 2,
+    "fix_referenced": 31,
+    "doom_loop_ratio_7d": 1,
+    "agent_resolution_share": 0.059
   },
   "pulls": {
     "open": 0,
@@ -53,7 +53,7 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 35,
+    "issues_sampled": 34,
     "pulls_sampled": 100,
     "commits_sampled": 100,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
@@ -65,7 +65,7 @@
     "failing_workflows": []
   },
   "delivery": {
-    "releases_30d": 1,
+    "releases_30d": 2,
     "deployment_frequency_band": "medium",
     "median_lead_time_hours": 0.5,
     "lead_time_band": "elite"
@@ -120,11 +120,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "3999d9c576c82ccbc1191210ba31225fc59deccc302e99ba28a2f6d7740a3aff",
-    "locked_files": 17,
+    "root_sha256": "64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254",
+    "locked_files": 18,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 1
+    "changelog_entries": 2
   },
   "endpoints": {
     "status": "data/status.json",

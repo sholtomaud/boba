@@ -56,6 +56,23 @@ Work test first:
 
 Never delete, skip, or loosen a test to make a change pass, and never commit with failing tests. A bug fix without a test that failed before it is not finished.
 
+### Proof Lock
+
+`proof-lock.json` seals the existing tests and the verification harness (the files listed in `uplift.config.json`), and the **Proof Tamper Gate** workflow fails a pull request that changes them. It is part of [agentic-uplift](https://github.com/sholtomaud/agentic-uplift).
+
+- Adding a new test never needs a label.
+- To change or delete an existing test, or a harness file, a maintainer applies the `allow-test-change` or `allow-harness-change` label, and the pull request re-seals the lock and records why:
+
+  ```sh
+  git clone --depth 1 https://github.com/sholtomaud/agentic-uplift ../agentic-uplift
+  node ../agentic-uplift/src/cli.ts proof lock --repo .
+  node ../agentic-uplift/src/cli.ts proof attest --repo . --summary "<why the change is safe>"
+  node ../agentic-uplift/src/cli.ts proof check --repo . --base origin/main
+  ```
+
+- Never re-seal to hide a weakened test. `PROOF_CHANGELOG.md` is append-only.
+- Optional local hooks: `git config core.hooksPath .githooks` runs the unit tests before each commit and the type check, lint and tests before each push.
+
 ### Raising Issues
 
 Issues are how this repository's health is measured, so raise them consistently:

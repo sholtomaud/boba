@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       - id: uplift
-        uses: sholtomaud/agentic-uplift@13f098c974e8a9381d0f18281c325966171298fd # main, 2026-11-30
+        uses: sholtomaud/agentic-uplift@ccf948bc7101001408f8a8158d010a1a5ba08398 # main, 2026-11-30 (#21)
         with:
           deploy-pages: 'false'
           out-dir: ${{ runner.temp }}/uplift

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "8a52a538a8c75bf001f227a57550a7abd80e21df50d4abb3b4ab3a989038ee0e",
+  "rootSha256": "64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -91,7 +91,7 @@
     {
       "path": "test/containerized-tooling.test.ts",
       "zone": "tests",
-      "sha256": "ce25fa54cf6b8cad2dd0b7d1e38ee72a717c9f4f7d5f1d8ed2e64b820483b41f"
+      "sha256": "368b5c6af029d351607f5f69e1fb03fa9380be8a7ec86db650a5286dfd267c2c"
     },
     {
       "path": "uplift.config.json",

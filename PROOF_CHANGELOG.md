@@ -12,12 +12,12 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Previous Attestation:** `0000000000000000000000000000000000000000000000000000000000000000`
 - **Attestation SHA-256:** `dfe5430c9d8928693ffd1dc27017aa1779566aded7544c5cd3a8c1afc38024f9`
 
-## 2026-11-30T09:36:15Z — `6088d6e` (PASS)
+## 2026-11-30T09:38:59Z — `a9269f6` (PASS)
 
-- **Commit:** `6088d6e`
-- **Timestamp:** `2026-11-30T09:36:15Z`
-- **Proof Lock Root SHA-256:** `8a52a538a8c75bf001f227a57550a7abd80e21df50d4abb3b4ab3a989038ee0e`
+- **Commit:** `a9269f6`
+- **Timestamp:** `2026-11-30T09:38:59Z`
+- **Proof Lock Root SHA-256:** `64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254`
 - **Verdict:** `PASS`
 - **Summary:** Hooks fall back to the Makefile container when Node is not installed (allow-harness-change)
 - **Previous Attestation:** `dfe5430c9d8928693ffd1dc27017aa1779566aded7544c5cd3a8c1afc38024f9`
-- **Attestation SHA-256:** `08ffd24f1e38085ba9e15139b7f2042ebefaad4eadde69b49453617f0af4d201`
+- **Attestation SHA-256:** `2e404f8d0eb5a2fc00fb081bb82e8ec686a87c5df709be047130498f3f0d3132`

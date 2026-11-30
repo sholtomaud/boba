@@ -63,36 +63,33 @@ describe('git hooks without Node on the host', () => {
   });
 });
 
+// Read the Makefile rather than run make, which CI's container may not have.
+const makefile = fs.readFileSync(path.join(root, 'Makefile'), 'utf-8');
+
 describe('Makefile without Node on the host', () => {
-  it('builds the image with the Playwright version read without node', () => {
+  it('reads the Playwright version for the image without node', () => {
     if (!posix) return;
+    const rule = makefile.match(
+      /^PLAYWRIGHT_VERSION\s*:=\s*\$\(shell (.*)\)\s*$/m
+    );
+    assert.ok(rule, 'PLAYWRIGHT_VERSION is set with $(shell ...)');
     const { bin } = sandboxPath(['sh', 'cat', 'sed'], []);
-    const plan = execFileSync('/usr/bin/env', ['make', '-n', 'image'], {
+    const version = execFileSync('sh', ['-c', rule[1]], {
       cwd: root,
-      env: {
-        PATH: `${bin}:${path.dirname(execFileSync('/bin/sh', ['-c', 'command -v make'], { encoding: 'utf-8' }).trim())}`,
-      },
+      env: { PATH: bin },
       encoding: 'utf-8',
       stdio: 'pipe',
-    });
+    }).trim();
     const pinned = JSON.parse(
       fs.readFileSync(path.join(root, 'package.json'), 'utf-8')
     ).devDependencies['@playwright/test'].replace(/[\^~]/g, '');
-    assert.match(
-      plan,
-      new RegExp(
-        `--build-arg PLAYWRIGHT_VERSION=${pinned.replaceAll('.', '\\.')}( |$)`,
-        'm'
-      )
-    );
+    assert.strictEqual(version, pinned);
   });
 
   it('has a hooks target that turns the tracked hooks on with git alone', () => {
-    if (!posix) return;
-    const plan = execFileSync('make', ['-n', 'hooks'], {
-      cwd: root,
-      encoding: 'utf-8',
-    });
-    assert.match(plan, /git config core\.hooksPath \.githooks/);
+    assert.match(
+      makefile,
+      /^hooks:.*\n\tgit config core\.hooksPath \.githooks$/m
+    );
   });
 });

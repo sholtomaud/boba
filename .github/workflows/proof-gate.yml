@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: sholtomaud/agentic-uplift/actions/proof-gate@325e25ef177c6e428ea87bbeb2105e04879be1ca # main, 2026-11-30 (#23)
+      - uses: sholtomaud/agentic-uplift/actions/proof-gate@95e0f95b2fed9ffa500e42f20b833fa4e6d2d015 # main, 2026-11-30 (#25)
         with:
           base-ref: origin/${{ github.base_ref }}
           allow-test-change: ${{ contains(github.event.pull_request.labels.*.name, 'allow-test-change') }}

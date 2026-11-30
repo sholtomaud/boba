@@ -2,6 +2,14 @@
 
 Notable changes to Boba. Versions follow [Semantic Versioning](https://semver.org); what counts as the public API is described under [Stability and Upgrades](README.md#stability-and-upgrades).
 
+## [1.0.1](https://github.com/sholtomaud/boba/compare/v1.0.0...v1.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* let the Makefile and git hooks work without Node on the host ([e45ff87](https://github.com/sholtomaud/boba/commit/e45ff87cd2161306dbde62e7a9cfcf2313e1e4c4))
+* let the Makefile and git hooks work without Node on the host ([a9269f6](https://github.com/sholtomaud/boba/commit/a9269f62ec9537da922352e3e1965f814d7d318a)), closes [#174](https://github.com/sholtomaud/boba/issues/174)
+
 ## 1.0.0 (2026-11-21)
 
 First stable release.

@@ -24,7 +24,7 @@ jobs:
       url: ${{ steps.dashboard.outputs.url }}
     steps:
       - id: dashboard
-        uses: sholtomaud/repo-sre-dashboard@7ad1d14585915aee027b390ba3ddf44474a66c23 # v1.2.1
+        uses: sholtomaud/repo-sre-dashboard@b5bf415cdfc8b511572e9398da15565e94e8f480 # v1.3.0
         with:
           publish-to: branch
           branch: gh-pages

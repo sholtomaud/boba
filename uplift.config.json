@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "projectName": "boba",
+  "proofLock": {
+    "harnessPaths": [
+      ".github/CODEOWNERS",
+      ".githooks/pre-commit",
+      ".githooks/pre-push",
+      "package.json#scripts",
+      "template/package.json#scripts",
+      "template/tsconfig.json",
+      "playwright.config.js",
+      "uplift.config.json"
+    ],
+    "testRoots": [
+      "test",
+      "template/src",
+      "template/scripts",
+      "template/e2e",
+      "site/overlay/e2e"
+    ],
+    "testFilePatterns": [".test.ts", ".spec.js"]
+  },
+  "limits": {
+    "securityDays": 7,
+    "bugDays": 30,
+    "featureDays": 180
+  },
+  "gate": {
+    "maxOpenAgentPrs": 2,
+    "requireProofSeal": true
+  }
+}

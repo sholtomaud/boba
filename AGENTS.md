@@ -70,8 +70,10 @@ Never delete, skip, or loosen a test to make a change pass, and never commit wit
   node ../agentic-uplift/src/cli.ts proof check --repo . --base origin/main
   ```
 
+  Without Node on the host: `make proof-lock SUMMARY="<why the change is safe>"` then `make proof-check` run the same steps in the container.
+
 - Never re-seal to hide a weakened test. `PROOF_CHANGELOG.md` is append-only.
-- Optional local hooks: `git config core.hooksPath .githooks` runs the unit tests before each commit and the type check, lint and tests before each push.
+- Optional local hooks: `make hooks` (or `git config core.hooksPath .githooks`) runs the unit tests before each commit and the type check, lint and tests before each push. They use `npm` when Node is installed and fall back to the Makefile's container (`make test-unit`, `make verify`) when it is not.
 
 ### Raising Issues
 

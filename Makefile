@@ -1,10 +1,13 @@
 IMAGE_APP          := boba
 CONTAINER_BIN      := container
 NODE_VERSION       := $(shell cat .node-version)
-PLAYWRIGHT_VERSION := $(shell node -p "require('./package.json').devDependencies['@playwright/test'].replace(/[\^~]/g, '')")
+# Read without Node, which the host may not have.
+PLAYWRIGHT_VERSION := $(shell sed -n 's/.*"@playwright\/test": *"[~^]*\([^"]*\)".*/\1/p' package.json)
 WORKDIR            := /app
+AGENTIC_UPLIFT     ?= ../agentic-uplift
+UPLIFT             := $(CONTAINER_BIN) run --rm -v $(shell pwd):$(WORKDIR) -v $(abspath $(AGENTIC_UPLIFT)):/uplift $(IMAGE_APP) sh -c
 
-.PHONY: start image install dev build-app test-unit test clean
+.PHONY: start image install dev build-app test-unit test verify hooks uplift-clone proof-check proof-lock clean
 
 # --------------------------------------------------
 # Container daemon
@@ -38,6 +41,30 @@ test-unit: start ## Run unit tests inside container
 
 test: start ## Run Playwright E2E tests inside container
 	$(CONTAINER_BIN) run --rm -v $(shell pwd):$(WORKDIR) $(IMAGE_APP) npm run e2e
+
+verify: start ## Type-check, lint and unit-test inside container (the pre-push hook)
+	$(CONTAINER_BIN) run --rm -v $(shell pwd):$(WORKDIR) $(IMAGE_APP) sh -c 'npm run typecheck && npm run lint && npm test'
+
+# --------------------------------------------------
+# Git hooks
+# --------------------------------------------------
+
+hooks: ## Turn on the tracked git hooks (.githooks); needs only git
+	git config core.hooksPath .githooks
+
+# --------------------------------------------------
+# Proof lock (agentic-uplift), inside container
+# --------------------------------------------------
+
+uplift-clone: ## Clone agentic-uplift next to this repo (needs only git)
+	test -d $(AGENTIC_UPLIFT) || git clone --depth 1 https://github.com/sholtomaud/agentic-uplift $(AGENTIC_UPLIFT)
+
+proof-check: start uplift-clone ## Check the proof lock against origin/main
+	$(UPLIFT) 'git config --global --add safe.directory $(WORKDIR) && node /uplift/src/cli.ts proof check --repo . --base origin/main'
+
+proof-lock: start uplift-clone ## Re-seal after an approved change: make proof-lock SUMMARY="why it is safe"
+	test -n "$(SUMMARY)" || { echo 'Set SUMMARY="why the change is safe"'; exit 1; }
+	$(UPLIFT) 'git config --global --add safe.directory $(WORKDIR) && node /uplift/src/cli.ts proof lock --repo . && node /uplift/src/cli.ts proof attest --repo . --summary "$(SUMMARY)"'
 
 clean: ## Clear compiled directories and node dependencies
 	rm -rf node_modules template/node_modules template/dist .site

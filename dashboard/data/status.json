@@ -1,737 +1,149 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:33:51Z",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46307204459",
-  "schedule": {
-    "cron": "17 */6 * * *",
-    "runs_per_day": 4,
-    "interval_hours": 6,
-    "description": "every 6 hours",
-    "run_times_utc": [
-      "00:17",
-      "06:17",
-      "12:17",
-      "18:17"
-    ]
-  },
-  "issues": {
-    "total": 25,
-    "open": 0,
-    "open_labelled": 0,
-    "labelled": 25,
-    "open_by_kind": {
-      "behavior": 0,
-      "feature": 0,
-      "other": 0
-    },
-    "by_kind": {
-      "behavior": 0,
-      "feature": 1,
-      "other": 24
-    },
-    "ever_closed": 25,
-    "reopened": 0,
-    "closed_by_evidence": {
-      "fix_referenced": 24,
-      "no_reference": 0,
-      "declined": 0,
-      "withdrawn": 1,
-      "duplicate": 0
-    }
-  },
-  "responses": {
-    "windowDays": 30,
-    "firstResponse": {
-      "count": 0,
-      "medianHours": null,
-      "p90Hours": null
-    },
-    "resolution": {
-      "count": 1,
-      "medianHours": 0.1875,
-      "p90Hours": 0.1875
-    },
-    "awaitingResponse": 0
-  },
-  "classes": {
-    "security": {
-      "total": 0,
-      "open": 0,
-      "oldest_open_days": null,
-      "median_open_age_days": null,
-      "over_limit": 0,
-      "limit_days": 7,
-      "window_days": 30,
-      "opened_recent": 0,
-      "closed_recent": 0,
-      "closed_recent_by_agents": 0,
-      "closed_recent_with_fix": 0,
-      "median_days_to_resolve": null,
-      "resolved_within_limit": 0,
-      "resolved_recent": 0
-    },
-    "bug": {
-      "total": 0,
-      "open": 0,
-      "oldest_open_days": null,
-      "median_open_age_days": null,
-      "over_limit": 0,
-      "limit_days": 30,
-      "window_days": 30,
-      "opened_recent": 0,
-      "closed_recent": 0,
-      "closed_recent_by_agents": 0,
-      "closed_recent_with_fix": 0,
-      "median_days_to_resolve": null,
-      "resolved_within_limit": 0,
-      "resolved_recent": 0
-    },
-    "other": {
-      "total": 25,
-      "open": 0,
-      "oldest_open_days": null,
-      "median_open_age_days": null,
-      "over_limit": 0,
-      "limit_days": 180,
-      "window_days": 30,
-      "opened_recent": 1,
-      "closed_recent": 1,
-      "closed_recent_by_agents": 0,
-      "closed_recent_with_fix": 1,
-      "median_days_to_resolve": 0.0078125,
-      "resolved_within_limit": 1,
-      "resolved_recent": 1
-    }
-  },
-  "agents": {
-    "opened": 0,
-    "opened_still_open": 0,
-    "resolved": 0,
-    "resolved_with_fix": 0,
-    "resolved_reopened": 0
-  },
-  "pulls": {
-    "window_days": 30,
-    "total": 87,
-    "by_origin": {
-      "agent": {
-        "opened": 0,
-        "merged": 0,
-        "closed_unmerged": 0,
-        "still_open": 0,
-        "merge_rate": null,
-        "median_hours_to_merge": null
-      },
-      "assisted": {
-        "opened": 7,
-        "merged": 7,
-        "closed_unmerged": 0,
-        "still_open": 0,
-        "merge_rate": 1,
-        "median_hours_to_merge": 0.15
-      },
-      "human": {
-        "opened": 11,
-        "merged": 11,
-        "closed_unmerged": 0,
-        "still_open": 0,
-        "merge_rate": 1,
-        "median_hours_to_merge": 0.1275
-      }
-    },
-    "agents": {
-      "Claude": 7
-    }
+  "generated_at": "2026-11-30T07:16:25Z",
+  "repository": "sholtomaud/boba",
+  "mode": "github",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46372433548",
+  "summary": {
+    "autonomy": "not-ready",
+    "readiness_score": 68,
+    "proof_seal_ok": false,
+    "blockers_count": 3,
+    "gate_proceed": false,
+    "gate_reason": "proof-seal-broken"
   },
   "repo": {
-    "description": null,
     "default_branch": "main",
-    "created_at": "2025-01-27T03:59:59Z",
-    "pushed_at": "2026-11-29T07:30:17Z",
-    "visibility": "public",
-    "stars": 0,
-    "forks": 0,
-    "archived": false,
-    "license": "MIT",
-    "topics": [],
-    "languages": [
-      {
-        "name": "HTML",
-        "share": 0.42049531505799576
-      },
-      {
-        "name": "TypeScript",
-        "share": 0.3864432756278519
-      },
-      {
-        "name": "JavaScript",
-        "share": 0.1673273189592114
-      },
-      {
-        "name": "Makefile",
-        "share": 0.012943676199101327
-      },
-      {
-        "name": "CSS",
-        "share": 0.00993416698596259
-      },
-      {
-        "name": "Dockerfile",
-        "share": 0.0028562471698770422
-      }
-    ],
-    "files": 95,
-    "test_files": 10,
-    "files_truncated": false,
-    "key_files": {
-      "readme": "README.md",
-      "license": "LICENSE",
-      "contributing": "CONTRIBUTING.md",
-      "security": "SECURITY.md",
-      "codeowners": ".github/CODEOWNERS",
-      "dependencyUpdates": ".github/dependabot.yml",
-      "pullTemplate": ".github/pull_request_template.md",
-      "socket": "socket.yml",
-      "agentInstructions": "AGENTS.md"
-    },
-    "lockfiles": 2,
     "ecosystems": [
       "npm"
     ],
-    "workflows": [
-      {
-        "name": "Agent triage",
-        "path": ".github/workflows/agent-triage.yml",
-        "on_pull_request": false,
-        "runs_tests": false,
-        "uses": [
-          "actions/checkout",
-          "anthropics/claude-code-action"
-        ],
-        "unpinned": 0,
-        "permissions": true
-      },
-      {
-        "name": "CI Pipeline",
-        "path": ".github/workflows/ci.yml",
-        "on_pull_request": true,
-        "runs_tests": true,
-        "uses": [
-          "actions/checkout",
-          "actions/setup-node",
-          "actions/upload-artifact",
-          "actions/dependency-review-action",
-          "actions/download-artifact",
-          "actions/upload-pages-artifact",
-          "actions/deploy-pages",
-          "googleapis/release-please-action"
-        ],
-        "unpinned": 0,
-        "permissions": true
-      },
-      {
-        "name": "Dashboard",
-        "path": ".github/workflows/dashboard.yml",
-        "on_pull_request": false,
-        "runs_tests": false,
-        "uses": [
-          "sholtomaud/repo-sre-dashboard",
-          "actions/upload-pages-artifact",
-          "actions/deploy-pages"
-        ],
-        "unpinned": 0,
-        "permissions": true
-      },
-      {
-        "name": "Dependabot auto-merge",
-        "path": ".github/workflows/dependabot-auto-merge.yml",
-        "on_pull_request": true,
-        "runs_tests": false,
-        "uses": [
-          "dependabot/fetch-metadata"
-        ],
-        "unpinned": 0,
-        "permissions": true
-      },
-      {
-        "name": "Security",
-        "path": ".github/workflows/security.yml",
-        "on_pull_request": true,
-        "runs_tests": false,
-        "uses": [
-          "actions/checkout",
-          "github/codeql-action/init",
-          "github/codeql-action/analyze",
-          "ossf/scorecard-action",
-          "github/codeql-action/upload-sarif"
-        ],
-        "unpinned": 0,
-        "permissions": true
-      }
+    "languages": [
+      "JavaScript",
+      "TypeScript"
     ],
-    "branch": {
-      "protected": true,
-      "requires_review": false,
-      "requires_checks": true
-    },
-    "labels": 17,
-    "agent_docs": [
-      {
-        "path": "AGENTS.md",
-        "covers": [
-          "build-test",
-          "tdd",
-          "issues",
-          "changes",
-          "safety",
-          "attribution"
-        ]
-      },
-      {
-        "path": "CLAUDE.md",
-        "covers": [
-          "tdd",
-          "issues",
-          "attribution"
-        ]
-      }
+    "file_count": 95,
+    "test_file_count": 1,
+    "zero_runtime_deps": true
+  },
+  "issues": {
+    "open": 0,
+    "closed": 35,
+    "closed_by_agent": 1,
+    "closed_by_human": 34,
+    "closed_agent_assisted": 0,
+    "opened_by_agent": 1,
+    "fix_referenced": 32,
+    "doom_loop_ratio_7d": null,
+    "agent_resolution_share": 0.029
+  },
+  "pulls": {
+    "open": 3,
+    "merged": 87,
+    "open_agent_prs": 0,
+    "merged_agent_prs": 4,
+    "merged_assisted_prs": 5,
+    "merged_human_prs": 78,
+    "median_hours_to_merge": 0.4
+  },
+  "attribution": {
+    "basis": "measured",
+    "lower_bound": true,
+    "sources": [
+      "issues: author login, agent-filed label, opener disclosure",
+      "pull requests: author login, body trailers, squash merge commit",
+      "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "denied": []
+    "issues_sampled": 35,
+    "pulls_sampled": 100,
+    "commits_sampled": 100,
+    "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "window_days": 30,
-    "runs": 45,
-    "failed": 0,
-    "success_rate": 1,
-    "median_minutes": 2.4,
-    "median_hours_to_green": null,
-    "failing_now": []
+    "total_runs": 48,
+    "passing_runs": 44,
+    "pass_rate": 0.917,
+    "failing_workflows": [
+      "Agent triage"
+    ]
   },
   "delivery": {
-    "window_days": 30,
-    "source": "releases",
-    "deployment_frequency": {
-      "value": 0.03333333333333333,
-      "band": "medium",
-      "count": 1,
-      "basis": "releases"
-    },
-    "lead_time_hours": {
-      "value": 49.57861111111111,
-      "band": "high",
-      "count": 15,
-      "basis": "pull request opened to the next release"
-    },
-    "change_failure_rate": {
-      "value": 0,
-      "band": "elite",
-      "count": 18,
-      "basis": "merged changes that are reverts or hotfixes"
-    },
-    "time_to_restore_hours": {
-      "value": null,
-      "band": null,
-      "count": 0,
-      "basis": "no issues are labelled as incidents"
-    },
-    "incidents_labelled": 0
+    "releases_30d": 1,
+    "deployment_frequency_band": "medium",
+    "median_lead_time_hours": 0.4,
+    "lead_time_band": "elite"
   },
-  "audit": {
-    "score": 100,
-    "passed": 30,
-    "judged": 30,
+  "readiness": {
+    "score": 68,
+    "autonomy": "not-ready",
+    "passed": 17,
+    "improve": 3,
+    "missing": 6,
     "waiting": 0,
-    "checks": [
+    "total": 26,
+    "blockers": [
+      "proof-lock",
+      "pr-tamper-gate",
+      "codeowners-proof"
+    ],
+    "groups": [
       {
-        "id": "ci-on-pull-requests",
+        "group": "Proof integrity",
+        "score": 11,
+        "passed": 0,
+        "total": 5
+      },
+      {
         "group": "Code and CI",
-        "title": "CI checks every pull request",
-        "kind": "setup",
-        "impact": "high",
-        "status": "pass",
-        "evidence": "3 workflows run on pull requests: CI Pipeline, Dependabot auto-merge, Security",
-        "why": "Changes are built and tested before they merge, by people and agents alike. Agents need this most: CI is how their work gets checked.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing"
+        "score": 75,
+        "passed": 3,
+        "total": 5
       },
       {
-        "id": "tests",
-        "group": "Code and CI",
-        "title": "Tests exist and CI runs them",
-        "kind": "setup",
-        "impact": "high",
-        "status": "pass",
-        "evidence": "10 test files among 95 files (11%); tests run in CI Pipeline",
-        "why": "Tests turn \"it builds\" into \"it works\". Without them, a green check says little, and agents cannot tell whether a fix fixed anything.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing"
-      },
-      {
-        "id": "branch-rules",
-        "group": "Code and CI",
-        "title": "The default branch is protected",
-        "kind": "setup",
-        "impact": "high",
-        "status": "pass",
-        "evidence": "main is protected, with required status checks",
-        "why": "Nothing reaches the default branch without passing CI. It also makes auto-merging dependency updates safe, since they merge only once checks pass.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
-      },
-      {
-        "id": "ci-health",
-        "group": "Code and CI",
-        "title": "CI on the default branch stays green",
-        "kind": "habit",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "100% of 45 runs passed in 30 days",
-        "why": "A default branch that is often red hides new breakages, and every agent or person branching from it starts from broken code.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows"
-      },
-      {
-        "id": "lockfiles",
-        "group": "Code and CI",
-        "title": "Dependencies are locked",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "2 lock files committed",
-        "why": "A committed lock file makes every build install exactly what was tested, and lets scanners see the full dependency tree.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph"
-      },
-      {
-        "id": "dependency-updates",
         "group": "Supply chain and security",
-        "title": "Dependencies are updated automatically",
-        "kind": "setup",
-        "impact": "high",
-        "status": "pass",
-        "evidence": "Configured in .github/dependabot.yml",
-        "why": "Known vulnerabilities are patched in days rather than months, and in small steps that are easy to review. A 7-day cooldown holds back newly published version updates (security updates are still immediate), keeping hijacked minor or patch releases out of lockfiles.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates"
+        "score": 93,
+        "passed": 8,
+        "total": 9
       },
       {
-        "id": "auto-patch",
-        "group": "Supply chain and security",
-        "title": "Patch updates merge themselves once CI passes",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "A workflow auto-merges Dependabot pull requests after a release cooldown",
-        "why": "Security and patch releases land without anyone having to click merge, while required checks still have the last word. Pairing auto-merge with a release cooldown keeps freshly published malicious minor or patch releases from merging before they are pulled.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions"
+        "group": "Agent operating model",
+        "score": 67,
+        "passed": 2,
+        "total": 3
       },
       {
-        "id": "supply-chain-scanning",
-        "group": "Supply chain and security",
-        "title": "New dependencies are screened for malware",
-        "kind": "setup",
-        "impact": "high",
-        "status": "pass",
-        "evidence": "Socket is configured",
-        "why": "Vulnerability databases only know about published CVEs. Supply-chain scanners like Socket read what a new package actually does (install scripts, network access, obfuscated code, typosquats) before it is merged. This matters more now that agents add dependencies.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.socket.dev/docs/socket-for-github"
+        "group": "Issues and delivery",
+        "score": 100,
+        "passed": 3,
+        "total": 3
       },
       {
-        "id": "dependency-review",
-        "group": "Supply chain and security",
-        "title": "Pull requests are blocked from adding vulnerable dependencies",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "dependency-review-action runs on pull requests",
-        "why": "Stops a pull request from introducing a dependency with a known vulnerability or a licence you do not accept.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review"
-      },
-      {
-        "id": "code-scanning",
-        "group": "Supply chain and security",
-        "title": "Code is scanned for vulnerabilities",
-        "kind": "setup",
-        "impact": "high",
-        "status": "pass",
-        "evidence": "CodeQL runs in a workflow",
-        "why": "Finds injection, path traversal and other flaws in your own code, on every pull request. AI tools now find exploitable bugs quickly, so assume attackers do too.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql"
-      },
-      {
-        "id": "scorecard",
-        "group": "Supply chain and security",
-        "title": "OpenSSF Scorecard runs",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "The Scorecard action runs",
-        "why": "An independent score of your security practices that users of your project can check, published as a badge.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://github.com/ossf/scorecard-action"
-      },
-      {
-        "id": "pinned-actions",
-        "group": "Supply chain and security",
-        "title": "Actions are pinned to a commit",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "Every third-party action is pinned to a full commit SHA",
-        "why": "A tag can be moved to malicious code, as in the tj-actions/changed-files compromise. A commit SHA cannot, and Dependabot still keeps pinned actions up to date.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
-      },
-      {
-        "id": "workflow-permissions",
-        "group": "Supply chain and security",
-        "title": "Workflows ask for least privilege",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "Every workflow declares its token permissions",
-        "why": "If a step is compromised, a read-only token limits what it can do. Without a permissions block, the token gets the repository default, which may allow writes.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token"
-      },
-      {
-        "id": "security-policy",
-        "group": "Supply chain and security",
-        "title": "There is a way to report vulnerabilities privately",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "Policy in SECURITY.md",
-        "why": "Researchers, and the AI tools that now find exploits, need a private route to report them. Otherwise reports arrive as public issues, or not at all.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository"
-      },
-      {
-        "id": "codeowners",
-        "group": "Supply chain and security",
-        "title": "Code has owners",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "Owners in .github/CODEOWNERS",
-        "why": "Each change, whether from a person or an agent, is routed to someone accountable for that part of the code. A branch rule can require their review.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
-      },
-      {
-        "id": "issue-forms",
-        "group": "Issues and triage",
-        "title": "Issue forms",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "2 issue forms: bug.yml, feature.yml",
-        "why": "Forms keep reports complete, and each form labels its issues. That lets the dashboard tell bugs from feature requests and apply the right time limit.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms"
-      },
-      {
-        "id": "labels",
-        "group": "Issues and triage",
-        "title": "Issues are labelled",
-        "kind": "habit",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "100% of 25 issues carry a label",
-        "why": "Labels separate bugs, security reports and feature requests, each with its own time limit. Incident labels feed time to restore.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
-      },
-      {
-        "id": "linked-fixes",
-        "group": "Issues and triage",
-        "title": "Closed issues link to their fix",
-        "kind": "habit",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "100% of 24 completed closures reference a commit, pull request or release",
-        "why": "A closure that links to its fix can be verified. Without the link, nobody can tell a fixed issue from one that was closed and forgotten.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
-      },
-      {
-        "id": "pull-request-template",
-        "group": "Issues and triage",
-        "title": "Pull request template",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "Template in .github/pull_request_template.md",
-        "why": "A template prompts every author, person or agent, to link the issue, say how it was tested and credit an agent.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository"
-      },
-      {
-        "id": "releases",
-        "group": "Delivery",
-        "title": "Deliveries are recorded",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "1 release published",
-        "why": "Deployment frequency and lead time measure delivery to users, not merges. Releases or GitHub deployments give the dashboard the real dates.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment"
-      },
-      {
-        "id": "incident-labels",
-        "group": "Delivery",
-        "title": "Incidents are labelled",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "The incident label is ready for the next incident",
-        "why": "Time to restore service is measured from incident issues. Without the label it cannot be measured at all.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://dora.dev/guides/dora-metrics-four-keys/"
-      },
-      {
-        "id": "agent-instructions",
-        "group": "AI agents",
-        "title": "AGENTS.md tells agents how to work here",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "Instructions in AGENTS.md",
-        "why": "AGENTS.md is the shared instruction file that Codex, Copilot, Cursor, Gemini, Jules and others read before they work. One file, kept with the code, means every agent builds, tests and raises issues the same way, so their pull requests can be merged first time.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://agents.md/"
-      },
-      {
-        "id": "claude-md",
-        "group": "AI agents",
-        "title": "CLAUDE.md points Claude Code at the same rules",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "CLAUDE.md imports AGENTS.md",
-        "why": "Claude Code reads CLAUDE.md, not AGENTS.md. A CLAUDE.md that starts with \"@AGENTS.md\" imports the shared rules, so there is one source of truth, and adds only what is specific to Claude Code.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.anthropic.com/en/docs/claude-code/memory"
-      },
-      {
-        "id": "agent-instructions-content",
-        "group": "AI agents",
-        "title": "Agent instructions cover the essentials",
-        "kind": "setup",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "AGENTS.md and CLAUDE.md cover all 6 essentials",
-        "why": "Agents follow what is written down and guess the rest. Test-driven development keeps their changes honest: a failing test first proves the bug and then the fix. Rules for raising issues keep every issue typed, labelled and linked to its fix, which is what lets this dashboard measure the repository.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://agents.md/"
-      },
-      {
-        "id": "agent-attribution",
-        "group": "AI agents",
-        "title": "Agent work is attributed",
-        "kind": "habit",
-        "impact": "medium",
-        "status": "pass",
-        "evidence": "7 of 18 pull requests in 30 days show an agent's work",
-        "why": "Agent work through people's accounts looks human unless it is attributed. Without that, the dashboard undercounts what agents contribute.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors"
-      },
-      {
-        "id": "agentic-triage",
-        "group": "AI agents",
-        "title": "An agent helps run the project",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "A workflow runs a coding agent",
-        "why": "An agent in Actions can triage and label new issues, answer questions, and act on what this dashboard finds, all inside GitHub. Its API key stays a repository secret. It must never go in the dashboard, which is a public page.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://github.com/anthropics/claude-code-action"
-      },
-      {
-        "id": "token-permissions",
-        "group": "This dashboard",
-        "title": "The dashboard can read everything it measures",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "Every read succeeded",
-        "why": "Delivery and CI figures need read access to Actions runs and deployments. The Action never writes anywhere but the Pages branch.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://github.com/sholtomaud/repo-sre-dashboard#permissions"
-      },
-      {
-        "id": "schedule",
-        "group": "This dashboard",
-        "title": "The dashboard updates on a schedule",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "Runs every 6 hours",
-        "why": "Fresh data, and a history with no gaps for the forecast to learn from.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule"
-      },
-      {
-        "id": "cost",
-        "group": "This dashboard",
-        "title": "Costs are set",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "Cost inputs are set, so the outlook forecasts spending",
-        "why": "With prices set, the outlook shows what resolving issues costs a month, people against agents, and when keeping pace would exceed people's budget or agents' budget.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://github.com/sholtomaud/repo-sre-dashboard#inputs"
-      },
-      {
-        "id": "project-basics",
-        "group": "Code and CI",
-        "title": "README, licence and contributing guide",
-        "kind": "setup",
-        "impact": "low",
-        "status": "pass",
-        "evidence": "All present",
-        "why": "Contributors and agents learn how to build, test and send changes. A licence says whether anyone may use the code at all.",
-        "recommendation": "",
-        "fixes": [],
-        "docs": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions"
+        "group": "Observability and budgets",
+        "score": 100,
+        "passed": 1,
+        "total": 1
       }
     ]
+  },
+  "proof": {
+    "ok": false,
+    "root_sha256": null,
+    "locked_files": 0,
+    "violations_count": 1,
+    "changelog_valid": true,
+    "changelog_entries": 0
+  },
+  "endpoints": {
+    "status": "data/status.json",
+    "audit": "data/audit.json",
+    "proof": "data/proof.json",
+    "gate": "data/gate.json",
+    "economics": "data/economics.json",
+    "schemas": {
+      "status": "schemas/status-v1.json",
+      "audit": "schemas/audit-v1.json",
+      "proof": "schemas/proof-v1.json",
+      "gate": "schemas/gate-v1.json",
+      "economics": "schemas/economics-v1.json"
+    }
   }
 }

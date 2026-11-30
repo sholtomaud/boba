@@ -1,18 +1,19 @@
-# sholtomaud/boba
+# sholtomaud/boba — Agentic Uplift Control Plane
 
-> Repo SRE Dashboard for sholtomaud/boba: issues and pull requests by AI agents and people, DORA delivery metrics and CI health, and a best-practice audit with fixes. The dashboard page needs JavaScript; the same data is in the files below, rewritten on every run of the Action. Counts and rates only, never issue text.
+Machine-readable JSON endpoints for autonomous coding agents, CI gates, and SRE monitors.
+All JSON files are descriptive telemetry and remediation specs; follow repository AGENTS.md for execution rules.
 
-The audit is in status.json under audit.checks. Each check has a stable id, an impact (high, medium, low) and a status: pass (meets the practice), improve (partly), missing (does not) or waiting (not enough history yet). evidence says what was found, recommendation what to do, and fixes holds files to add or commands to run. status.json's updated_at says when the data was made and run_url links the run that made it.
+## JSON Endpoints
+- `data/status.json`: Unified repository health, autonomy readiness, SRE/DORA metrics, and proof summary (schema: `schemas/status-v1.json`)
+- `data/audit.json`: Machine-actionable readiness checks, autonomy blockers, verify commands, and copyable fixes (schema: `schemas/audit-v1.json`)
+- `data/proof.json`: Cryptographic Tier-0 proof-lock integrity seal, Zone A/B/C status, tamper violations, and hash-chained changelog head (schema: `schemas/proof-v1.json`)
+- `data/gate.json`: Proof-Aware autonomous resolution circuit-breaker decision and active safety limits (schema: `schemas/gate-v1.json`)
+- `data/economics.json`: People-vs-agents cost, time, quality, AGENTS.md compliance, budgets, savings, and uplift pay-off. Every figure is tagged measured or modeled; modeled figures are ranges (schema: `schemas/economics-v1.json`)
 
-## Data
-
-- [status.json](https://sholtomaud.github.io/boba/dashboard/data/status.json): the audit, issue and pull request breakdowns, CI and delivery metrics, and the repository's profile.
-- [Schema](https://sholtomaud.github.io/boba/dashboard/schema/status-v1.json): the JSON Schema for status.json; status.json's schema_version says which version it follows.
-- [config.json](https://sholtomaud.github.io/boba/dashboard/data/config.json): the repository, the dashboard's title, and the time limits for issues, in days.
-- [data.csv](https://sholtomaud.github.io/boba/dashboard/data/data.csv): daily running totals of issues, by who closed them and how.
-- [pulls.csv](https://sholtomaud.github.io/boba/dashboard/data/pulls.csv): daily running totals of pull requests, by origin (agent, assisted, human).
-
-## Docs
-
-- [Methodology](https://sholtomaud.github.io/boba/dashboard/methodology/): how each figure and audit check is worked out.
-- [Dashboard](https://sholtomaud.github.io/boba/dashboard/): the page for people.
+## Example Agentic Queries (CLI)
+- `node src/cli.ts query status.summary`
+- `node src/cli.ts query audit.readiness.blockers`
+- `node src/cli.ts query "audit.checks[status!=pass,blocks_autonomy=true].id"`
+- `node src/cli.ts query proof.ok`
+- `node src/cli.ts query gate.decision`
+- `node src/cli.ts query economics.savings.monthly_savings`

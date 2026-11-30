@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-30T07:16:25Z",
+  "ok": false,
+  "source": "local:proof-lock.json",
+  "root_sha256": null,
+  "locked_files": 0,
+  "harness_files": 0,
+  "test_files": 0,
+  "metric_floors": null,
+  "added_test_files": [],
+  "authorized_changes": [],
+  "violations": [
+    {
+      "code": "missing-lockfile",
+      "path": "proof-lock.json",
+      "message": "proof-lock.json is missing or invalid."
+    }
+  ],
+  "changelog": {
+    "valid": true,
+    "count": 0,
+    "head_attestation": null,
+    "errors": []
+  }
+}

@@ -1,38 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T07:16:25Z",
+  "generated_at": "2026-11-30T07:34:43Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "readiness": {
-    "score": 68,
-    "autonomy": "not-ready",
-    "passed": 17,
-    "improve": 3,
-    "missing": 6,
+    "score": 94,
+    "autonomy": "autonomous-ready",
+    "passed": 24,
+    "improve": 1,
+    "missing": 1,
     "waiting": 0,
     "total": 26,
-    "blockers": [
-      "proof-lock",
-      "pr-tamper-gate",
-      "codeowners-proof"
-    ],
+    "blockers": [],
     "groups": [
       {
         "group": "Proof integrity",
-        "score": 11,
-        "passed": 0,
+        "score": 100,
+        "passed": 5,
         "total": 5
       },
       {
         "group": "Code and CI",
-        "score": 75,
-        "passed": 3,
+        "score": 89,
+        "passed": 4,
         "total": 5
       },
       {
         "group": "Supply chain and security",
-        "score": 93,
-        "passed": 8,
+        "score": 100,
+        "passed": 9,
         "total": 9
       },
       {
@@ -63,18 +59,12 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": true,
-      "status": "missing",
-      "evidence": "No proof-lock.json found at repository root.",
+      "status": "pass",
+      "evidence": "proof-lock.json is present and cryptographically intact.",
       "why": "Prevents autonomous agents from silently editing or deleting existing tests or weakening verification scripts to force green CI.",
-      "recommendation": "Generate proof-lock.json sealing Zone A (harness) and Zone B (tests) plus Zone C metric floors.",
+      "recommendation": "",
       "verify_command": "node src/cli.ts proof check --json",
-      "fixes": [
-        {
-          "path": "",
-          "language": "shell",
-          "content": "node src/cli.ts proof lock"
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "pr-tamper-gate",
@@ -83,18 +73,12 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": true,
-      "status": "missing",
-      "evidence": "No workflow compares PRs against origin/<base>:proof-lock.json.",
+      "status": "pass",
+      "evidence": "Proof tamper gate active in .github/workflows/proof-gate.yml.",
       "why": "A local lockfile alone can be regenerated inside a PR; comparing against the trusted base branch makes test/harness tampering unforgeable.",
-      "recommendation": "Add a pull_request workflow running sholtomaud/agentic-uplift/actions/proof-gate against origin/${{ github.base_ref }}.",
+      "recommendation": "",
       "verify_command": "node src/cli.ts proof check --base origin/main --json",
-      "fixes": [
-        {
-          "path": ".github/workflows/proof-gate.yml",
-          "language": "yaml",
-          "content": "name: Proof Tamper Gate\non:\n  pull_request:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  proof-gate:\n    name: Proof Tamper Gate\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: sholtomaud/agentic-uplift/actions/proof-gate@998da747e95cc0d2afc47dbb71372e136517c474 # main (2026-11-21)\n        with:\n          base-ref: origin/${{ github.base_ref }}\n"
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "proof-changelog",
@@ -103,18 +87,12 @@
       "kind": "setup",
       "impact": "medium",
       "blocks_autonomy": false,
-      "status": "missing",
-      "evidence": "No PROOF_CHANGELOG.md attestation ledger found.",
+      "status": "pass",
+      "evidence": "PROOF_CHANGELOG.md hash chain is valid.",
       "why": "Provides an append-only tamper-evident audit trail of verified commits and intentional harness/test re-seals.",
-      "recommendation": "Initialize or repair PROOF_CHANGELOG.md using proof attest.",
+      "recommendation": "",
       "verify_command": "node src/cli.ts proof check --json",
-      "fixes": [
-        {
-          "path": "",
-          "language": "shell",
-          "content": "node src/cli.ts proof attest --summary \"Initial verified seal\""
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "git-hooks",
@@ -123,28 +101,12 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": false,
-      "status": "missing",
-      "evidence": "Tracked .githooks/pre-commit and .githooks/pre-push guardrails are incomplete or missing.",
+      "status": "pass",
+      "evidence": ".githooks/pre-commit and .githooks/pre-push are tracked and sealed (developers activate locally with `npm run hooks:install`).",
       "why": "Blocks LLMs and developers locally from committing or pushing failing/untested code, saving CI cycles while CI remains the unbypassable boundary.",
-      "recommendation": "Track .githooks/pre-commit and .githooks/pre-push (sealed in proof-lock.json) and activate with git config core.hooksPath .githooks.",
+      "recommendation": "",
       "verify_command": "git config --get core.hooksPath",
-      "fixes": [
-        {
-          "path": ".githooks/pre-commit",
-          "language": "shell",
-          "content": "#!/usr/bin/env bash\nset -euo pipefail\n\n# Layer 1 local guardrail: blocks LLMs and developers from committing\n# untested, failing, or tamper-violating changes.\necho \"[agentic-uplift] Running pre-commit verification gate...\"\nif [ -f \"package.json\" ] && grep -q '\"verify:fast\"' package.json; then\n  npm run verify:fast\nelif [ -f \"package.json\" ] && grep -q '\"verify\"' package.json; then\n  npm run verify\nelse\n  npm test\nfi\n"
-        },
-        {
-          "path": ".githooks/pre-push",
-          "language": "shell",
-          "content": "#!/usr/bin/env bash\nset -euo pipefail\n\n# Layer 1 pre-push verification gate: runs full verification + proof check\n# before pushing commits to remote.\necho \"[agentic-uplift] Running full pre-push verification gate...\"\nif [ -f \"package.json\" ] && grep -q '\"verify\"' package.json; then\n  npm run verify\nelse\n  npm test\nfi\n"
-        },
-        {
-          "path": "",
-          "language": "shell",
-          "content": "git config core.hooksPath .githooks"
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "codeowners-proof",
@@ -153,18 +115,12 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": true,
-      "status": "improve",
-      "evidence": "CODEOWNERS exists, but does not explicitly protect proof-lock.json and .github/workflows/.",
+      "status": "pass",
+      "evidence": ".github/CODEOWNERS requires human review for proof-lock.json, hooks, and workflows.",
       "why": "Ensures an autonomous agent PR cannot modify verification workflows, git hooks, or lockfiles without explicit maintainer sign-off.",
-      "recommendation": "Add rules in .github/CODEOWNERS protecting proof-lock.json, .githooks/, and .github/workflows/.",
+      "recommendation": "",
       "verify_command": "node src/cli.ts audit --json",
-      "fixes": [
-        {
-          "path": ".github/CODEOWNERS",
-          "language": "text",
-          "content": "# Require maintainer approval for verification harness, hooks, and proof lockfile\nproof-lock.json @OWNER\nPROOF_CHANGELOG.md @OWNER\nuplift.config.json @OWNER\n.githooks/ @OWNER\n.github/CODEOWNERS @OWNER\n.github/workflows/ @OWNER\n"
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "tests",
@@ -174,7 +130,7 @@
       "impact": "high",
       "blocks_autonomy": true,
       "status": "pass",
-      "evidence": "Found 1 automated test file(s) across 95 repository files.",
+      "evidence": "Found 10 automated test file(s) across 101 repository files.",
       "why": "Autonomous edits without automated tests cannot be verified deterministically.",
       "recommendation": "",
       "verify_command": "npm test",
@@ -216,7 +172,7 @@
       "impact": "high",
       "blocks_autonomy": false,
       "status": "improve",
-      "evidence": "Pass rate 92%; failing now: Agent triage.",
+      "evidence": "Pass rate 90%; failing now: Agent triage.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
       "recommendation": "Restore failing default-branch workflows before resuming autonomous resolution.",
       "verify_command": "node src/cli.ts query status.ci",
@@ -229,18 +185,12 @@
       "kind": "setup",
       "impact": "medium",
       "blocks_autonomy": false,
-      "status": "missing",
-      "evidence": "No uplift.config.json found at repository root.",
+      "status": "pass",
+      "evidence": "uplift.config.json defines proof zones, SLA limits, and gate policy.",
       "why": "Gives both humans and agents a single typed source of truth for verification zones, limits, and circuit-breaker thresholds.",
-      "recommendation": "Add uplift.config.json defining proofLock zones, SLA limits, and resolve-gate limits.",
+      "recommendation": "",
       "verify_command": "node src/cli.ts audit --json",
-      "fixes": [
-        {
-          "path": "uplift.config.json",
-          "language": "json",
-          "content": "{\n  \"schemaVersion\": 1,\n  \"projectName\": \"sholtomaud/boba\",\n  \"proofLock\": {\n    \"harnessPaths\": [\n      \".github/CODEOWNERS\",\n      \".githooks/pre-commit\",\n      \".githooks/pre-push\"\n    ],\n    \"testRoots\": [\n      \"tests\",\n      \"test\",\n      \"src\",\n      \"e2e\"\n    ],\n    \"testFilePatterns\": [\n      \".test.ts\",\n      \".prop.test.ts\",\n      \".spec.ts\",\n      \".test.js\",\n      \".spec.js\",\n      \"_test.py\",\n      \"_test.go\",\n      \"_test.rs\"\n    ]\n  },\n  \"limits\": {\n    \"securityDays\": 7,\n    \"bugDays\": 30,\n    \"featureDays\": 180\n  },\n  \"gate\": {\n    \"maxOpenAgentPrs\": 2,\n    \"requireProofSeal\": true\n  }\n}"
-        }
-      ]
+      "fixes": []
     },
     {
       "id": "pinned-actions",
@@ -250,7 +200,7 @@
       "impact": "high",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "All third-party action references across 5 workflow(s) are pinned to commit SHAs.",
+      "evidence": "All third-party action references across 6 workflow(s) are pinned to commit SHAs.",
       "why": "Prevents mutable tag hijacking in automated workflows that hold repository or agent credentials.",
       "recommendation": "",
       "verify_command": "node src/cli.ts query audit.checks[id=pinned-actions]",
@@ -333,10 +283,10 @@
       "kind": "setup",
       "impact": "high",
       "blocks_autonomy": false,
-      "status": "improve",
-      "evidence": "2 coding-agent job(s) hold an API key while installing packages or granting shell tools: .github/workflows/agent-triage.yml#triage, .github/workflows/agent-triage.yml#respond.",
+      "status": "pass",
+      "evidence": "2 coding-agent job(s) hold API keys without package installs or shell tools.",
       "why": "A prompt-injected agent with Bash, or a malicious package in the same job, can exfiltrate the model API key.",
-      "recommendation": "Run coding agents in a job that does not install packages, restrict allowed tools (no unrestricted Bash), and keep the API key out of package-running steps.",
+      "recommendation": "",
       "verify_command": "node src/cli.ts query audit.checks[id=agent-jobs-isolated]",
       "fixes": []
     },
@@ -404,7 +354,7 @@
       "impact": "low",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Detected 10 agent-attributed PR(s) or issue resolution(s).",
+      "evidence": "Detected 13 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node src/cli.ts query status.pulls",
@@ -503,15 +453,6 @@
       "check_id": "git-hooks",
       "why": "Blocks LLMs and developers locally from committing or pushing failing or tampered code before CI even runs.",
       "command": "node src/cli.ts hooks install"
-    },
-    {
-      "id": "proof-seal",
-      "title": "Generate cryptographic proof-lock.json and attest genesis changelog entry",
-      "category": "proof-seal",
-      "status": "required",
-      "check_id": "proof-lock",
-      "why": "Seals Zone A (verification harness & hooks), Zone B (tests), and Zone C (monotonic test floors).",
-      "command": "node src/cli.ts proof lock && node src/cli.ts proof attest --summary \"Initial verified seal\""
     },
     {
       "id": "resolver-secret",

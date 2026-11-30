@@ -1,26 +1,25 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-30T07:16:25Z",
-  "ok": false,
+  "checked_at": "2026-11-30T07:34:43Z",
+  "ok": true,
   "source": "local:proof-lock.json",
-  "root_sha256": null,
-  "locked_files": 0,
-  "harness_files": 0,
-  "test_files": 0,
-  "metric_floors": null,
+  "root_sha256": "3999d9c576c82ccbc1191210ba31225fc59deccc302e99ba28a2f6d7740a3aff",
+  "locked_files": 17,
+  "harness_files": 7,
+  "test_files": 10,
+  "metric_floors": {
+    "minUnitTests": 0,
+    "minPropertyTests": 0,
+    "minArchRules": 9,
+    "maxSkippedTests": 0
+  },
   "added_test_files": [],
   "authorized_changes": [],
-  "violations": [
-    {
-      "code": "missing-lockfile",
-      "path": "proof-lock.json",
-      "message": "proof-lock.json is missing or invalid."
-    }
-  ],
+  "violations": [],
   "changelog": {
     "valid": true,
-    "count": 0,
-    "head_attestation": null,
+    "count": 1,
+    "head_attestation": "dfe5430c9d8928693ffd1dc27017aa1779566aded7544c5cd3a8c1afc38024f9",
     "errors": []
   }
 }

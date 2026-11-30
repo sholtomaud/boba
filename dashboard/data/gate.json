@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-11-30T07:16:25Z",
+  "evaluated_at": "2026-11-30T07:34:43Z",
   "repository": "sholtomaud/boba",
   "decision": {
     "proceed": false,
-    "reason": "proof-seal-broken",
-    "message": "Paused: cryptographic proof-lock seal is missing or tampered. Autonomous edits are blocked until a maintainer restores integrity.",
+    "reason": "no-eligible-issues",
+    "message": "No unclaimed eligible issues found.",
     "issue": null
   },
   "constraints": {
-    "proof_seal_ok": false,
+    "proof_seal_ok": true,
     "require_proof_seal": true,
     "open_agent_prs": 0,
     "max_open_agent_prs": 2,

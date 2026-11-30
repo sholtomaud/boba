@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T07:16:25Z",
+  "generated_at": "2026-11-30T07:34:43Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46372433548",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46374777675",
   "summary": {
-    "autonomy": "not-ready",
-    "readiness_score": 68,
-    "proof_seal_ok": false,
-    "blockers_count": 3,
+    "autonomy": "autonomous-ready",
+    "readiness_score": 94,
+    "proof_seal_ok": true,
+    "blockers_count": 0,
     "gate_proceed": false,
-    "gate_reason": "proof-seal-broken"
+    "gate_reason": "no-eligible-issues"
   },
   "repo": {
     "default_branch": "main",
@@ -21,8 +21,8 @@
       "JavaScript",
       "TypeScript"
     ],
-    "file_count": 95,
-    "test_file_count": 1,
+    "file_count": 101,
+    "test_file_count": 10,
     "zero_runtime_deps": true
   },
   "issues": {
@@ -37,13 +37,13 @@
     "agent_resolution_share": 0.029
   },
   "pulls": {
-    "open": 3,
-    "merged": 87,
+    "open": 0,
+    "merged": 89,
     "open_agent_prs": 0,
     "merged_agent_prs": 4,
-    "merged_assisted_prs": 5,
-    "merged_human_prs": 78,
-    "median_hours_to_merge": 0.4
+    "merged_assisted_prs": 8,
+    "merged_human_prs": 77,
+    "median_hours_to_merge": 0.6
   },
   "attribution": {
     "basis": "measured",
@@ -60,8 +60,8 @@
   },
   "ci": {
     "total_runs": 48,
-    "passing_runs": 44,
-    "pass_rate": 0.917,
+    "passing_runs": 43,
+    "pass_rate": 0.896,
     "failing_workflows": [
       "Agent triage"
     ]
@@ -69,39 +69,35 @@
   "delivery": {
     "releases_30d": 1,
     "deployment_frequency_band": "medium",
-    "median_lead_time_hours": 0.4,
+    "median_lead_time_hours": 0.6,
     "lead_time_band": "elite"
   },
   "readiness": {
-    "score": 68,
-    "autonomy": "not-ready",
-    "passed": 17,
-    "improve": 3,
-    "missing": 6,
+    "score": 94,
+    "autonomy": "autonomous-ready",
+    "passed": 24,
+    "improve": 1,
+    "missing": 1,
     "waiting": 0,
     "total": 26,
-    "blockers": [
-      "proof-lock",
-      "pr-tamper-gate",
-      "codeowners-proof"
-    ],
+    "blockers": [],
     "groups": [
       {
         "group": "Proof integrity",
-        "score": 11,
-        "passed": 0,
+        "score": 100,
+        "passed": 5,
         "total": 5
       },
       {
         "group": "Code and CI",
-        "score": 75,
-        "passed": 3,
+        "score": 89,
+        "passed": 4,
         "total": 5
       },
       {
         "group": "Supply chain and security",
-        "score": 93,
-        "passed": 8,
+        "score": 100,
+        "passed": 9,
         "total": 9
       },
       {
@@ -125,12 +121,12 @@
     ]
   },
   "proof": {
-    "ok": false,
-    "root_sha256": null,
-    "locked_files": 0,
-    "violations_count": 1,
+    "ok": true,
+    "root_sha256": "3999d9c576c82ccbc1191210ba31225fc59deccc302e99ba28a2f6d7740a3aff",
+    "locked_files": 17,
+    "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 0
+    "changelog_entries": 1
   },
   "endpoints": {
     "status": "data/status.json",

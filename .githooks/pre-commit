@@ -2,6 +2,11 @@
 set -euo pipefail
 
 # Local guardrail (agentic-uplift Layer 1): stop commits that break the unit
-# tests. Turn on with: git config core.hooksPath .githooks
+# tests. Uses npm when Node is installed, otherwise the Makefile's container
+# (make image && make install first). Turn on with: make hooks
 echo "[agentic-uplift] Running pre-commit verification gate..."
-npm test
+if command -v npm >/dev/null 2>&1; then
+  npm test
+else
+  make test-unit
+fi

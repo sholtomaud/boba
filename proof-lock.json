@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "3999d9c576c82ccbc1191210ba31225fc59deccc302e99ba28a2f6d7740a3aff",
+  "rootSha256": "8a52a538a8c75bf001f227a57550a7abd80e21df50d4abb3b4ab3a989038ee0e",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -11,12 +11,12 @@
     {
       "path": ".githooks/pre-commit",
       "zone": "harness",
-      "sha256": "b1b6c4b6beef5556af75d211fbf693252999fca98a501bf338669cb0dda9b1f6"
+      "sha256": "dda280435e00f53e07d62905e374be390f31eac938c7aedb8a482176873c594a"
     },
     {
       "path": ".githooks/pre-push",
       "zone": "harness",
-      "sha256": "166ddc8eaef33743834527c128edb7d7d6ba6328fcb8d58d9b2466205f4889b6"
+      "sha256": "362bd85389ebf81eb9eb3f9e855d53ea6df47a4e978ca7ced2bced179ecd7662"
     },
     {
       "path": ".github/CODEOWNERS",
@@ -87,6 +87,11 @@
       "path": "test/cli.test.ts",
       "zone": "tests",
       "sha256": "c770d5258966efd4d295bbf15c675d98ba585a12bf6c25a1038b2b0161e86673"
+    },
+    {
+      "path": "test/containerized-tooling.test.ts",
+      "zone": "tests",
+      "sha256": "ce25fa54cf6b8cad2dd0b7d1e38ee72a717c9f4f7d5f1d8ed2e64b820483b41f"
     },
     {
       "path": "uplift.config.json",

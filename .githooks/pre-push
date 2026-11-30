@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Local guardrail (agentic-uplift Layer 1): type-check, lint, unit-test and
-# check the proof lock before pushing. CI remains the real boundary.
-# Turn on with: git config core.hooksPath .githooks
+# Local guardrail (agentic-uplift Layer 1): type-check, lint and unit-test
+# before pushing. CI remains the real boundary. Uses npm when Node is
+# installed, otherwise the Makefile's container. Turn on with: make hooks
 echo "[agentic-uplift] Running pre-push verification gate..."
-npm run typecheck
-npm run lint
-npm test
+if command -v npm >/dev/null 2>&1; then
+  npm run typecheck
+  npm run lint
+  npm test
+else
+  make verify
+fi

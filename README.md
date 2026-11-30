@@ -345,6 +345,9 @@ make dev         # Vite dev server on http://localhost:5173
 make build-app   # production build
 make test-unit   # unit tests
 make test        # Playwright e2e tests
+make verify      # type check, lint and unit tests (what the pre-push hook runs)
+make hooks       # turn on the git hooks; they use npm if installed, else this container
+make proof-check # check the agentic-uplift proof lock against origin/main
 make clean       # remove node_modules and build output
 ```
 

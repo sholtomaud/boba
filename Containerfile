@@ -8,8 +8,10 @@ ENV NODE_ENV=development
 ENV CI=true
 ENV NODE_OPTIONS=--max-old-space-size=3072
 
-# Install Playwright system dependencies and Chromium browser
+# Install git (for the proof-lock targets) plus Playwright system
+# dependencies and Chromium
 RUN apt-get update && \
+    apt-get install -y --no-install-recommends git ca-certificates && \
     npx -y playwright@${PLAYWRIGHT_VERSION} install chromium --with-deps && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*

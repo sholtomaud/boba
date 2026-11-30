@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T08:03:29Z",
+  "generated_at": "2026-11-30T09:15:06Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46378463528",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/46388729999",
   "summary": {
     "autonomy": "autonomous-ready",
-    "readiness_score": 97,
+    "readiness_score": 94,
     "proof_seal_ok": true,
     "blockers_count": 0,
     "gate_proceed": false,
@@ -60,9 +60,11 @@
   },
   "ci": {
     "total_runs": 43,
-    "passing_runs": 43,
-    "pass_rate": 1,
-    "failing_workflows": []
+    "passing_runs": 42,
+    "pass_rate": 0.977,
+    "failing_workflows": [
+      "Agentic Uplift"
+    ]
   },
   "delivery": {
     "releases_30d": 1,
@@ -71,10 +73,10 @@
     "lead_time_band": "elite"
   },
   "readiness": {
-    "score": 97,
+    "score": 94,
     "autonomy": "autonomous-ready",
-    "passed": 25,
-    "improve": 0,
+    "passed": 24,
+    "improve": 1,
     "missing": 1,
     "waiting": 0,
     "total": 26,
@@ -88,8 +90,8 @@
       },
       {
         "group": "Code and CI",
-        "score": 100,
-        "passed": 5,
+        "score": 89,
+        "passed": 4,
         "total": 5
       },
       {

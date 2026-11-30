@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T08:03:29Z",
+  "generated_at": "2026-11-30T09:15:06Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "readiness": {
-    "score": 97,
+    "score": 94,
     "autonomy": "autonomous-ready",
-    "passed": 25,
-    "improve": 0,
+    "passed": 24,
+    "improve": 1,
     "missing": 1,
     "waiting": 0,
     "total": 26,
@@ -21,8 +21,8 @@
       },
       {
         "group": "Code and CI",
-        "score": 100,
-        "passed": 5,
+        "score": 89,
+        "passed": 4,
         "total": 5
       },
       {
@@ -171,10 +171,10 @@
       "kind": "habit",
       "impact": "high",
       "blocks_autonomy": false,
-      "status": "pass",
-      "evidence": "Pass rate 100%; failing now: none.",
+      "status": "improve",
+      "evidence": "Pass rate 98%; failing now: Agentic Uplift.",
       "why": "Agents operating on a red default branch compound failures instead of converging.",
-      "recommendation": "",
+      "recommendation": "Restore failing default-branch workflows before resuming autonomous resolution.",
       "verify_command": "node src/cli.ts query status.ci",
       "fixes": []
     },
@@ -431,7 +431,7 @@
       "id": "tamper-labels",
       "title": "Create tamper-override & autonomous-triage labels",
       "category": "labels",
-      "status": "recommended",
+      "status": "done",
       "check_id": "pr-tamper-gate",
       "why": "Enables maintainer-controlled override labels (allow-test-change, allow-harness-change) and agent issue queues (agentic-uplift, agent-ready).",
       "command": "gh label create allow-test-change -R sholtomaud/boba --color B60205 --description \"Maintainer-approved change to locked tests\" --force\ngh label create allow-harness-change -R sholtomaud/boba --color D93F0B --description \"Maintainer-approved change to verification harness\" --force\ngh label create agentic-uplift -R sholtomaud/boba --color 0E8A16 --description \"Automated uplift finding tracked by agentic-uplift\" --force\ngh label create agent-ready -R sholtomaud/boba --color 1D76DB --description \"Approved by maintainer for guarded autonomous resolution\" --force"
@@ -440,10 +440,19 @@
       "id": "github-pages",
       "title": "Enable GitHub Pages (GitHub Actions source) for live cockpit & JSON API",
       "category": "github-settings",
-      "status": "recommended",
+      "status": "done",
       "check_id": null,
       "why": "Publishes data/{status,audit,proof,gate}.json, schemas/*-v1.json, llms.txt, and the flight-deck cockpit.",
       "command": "gh api --method POST repos/sholtomaud/boba/pages -f build_type=workflow || gh api --method PUT repos/sholtomaud/boba/pages -f build_type=workflow"
+    },
+    {
+      "id": "allow-auto-merge",
+      "title": "Allow auto-merge so Dependabot updates merge once checks pass",
+      "category": "github-settings",
+      "status": "done",
+      "check_id": null,
+      "why": "Lets `gh pr merge --auto` queue routine dependency updates behind the required checks instead of waiting for a person.",
+      "command": "gh api --method PATCH repos/sholtomaud/boba -F allow_auto_merge=true"
     },
     {
       "id": "local-hooks",

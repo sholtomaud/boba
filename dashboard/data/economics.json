@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T11:03:15Z",
+  "generated_at": "2026-12-01T02:14:23Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -301,61 +301,61 @@
     "human": {
       "budget": 5000,
       "spent": {
-        "low": 1567.5,
-        "high": 9310
+        "low": 0,
+        "high": 0
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 52.25,
-        "high": 310.33
+        "low": 0,
+        "high": 0
       },
       "projected_month_end": {
-        "low": 1567.5,
-        "high": 9310
+        "low": 0,
+        "high": 0
       },
-      "days_elapsed": 30,
-      "days_in_month": 30
+      "days_elapsed": 1,
+      "days_in_month": 31
     },
     "agentic": {
       "budget": 50,
       "spent": {
-        "low": 3.2,
-        "high": 32
+        "low": 0,
+        "high": 0
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 0.11,
-        "high": 1.07
+        "low": 0,
+        "high": 0
       },
       "projected_month_end": {
-        "low": 3.2,
-        "high": 32
+        "low": 0,
+        "high": 0
       },
-      "days_elapsed": 30,
-      "days_in_month": 30
+      "days_elapsed": 1,
+      "days_in_month": 31
     }
   },
   "savings": {
     "actual_monthly": {
-      "low": 1570.7,
-      "high": 9342
+      "low": 0,
+      "high": 0
     },
     "all_human_counterfactual": {
-      "low": 1805,
-      "high": 10450
+      "low": 0,
+      "high": 0
     },
     "monthly_savings": {
-      "low": 63,
-      "high": 1279.3
+      "low": 0,
+      "high": 0
     }
   },
   "payoff": [
     {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "readiness_score": 97,
       "monthly_savings": {
-        "low": 63,
-        "high": 1279.3
+        "low": 0,
+        "high": 0
       },
       "agent_change_failure_rate": 0
     }

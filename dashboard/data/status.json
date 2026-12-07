@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T20:35:47Z",
+  "generated_at": "2026-12-07T08:20:09Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/47698590653",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/47779377267",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -27,23 +27,23 @@
   },
   "issues": {
     "open": 0,
-    "closed": 34,
+    "closed": 33,
     "closed_by_agent": 2,
-    "closed_by_human": 32,
+    "closed_by_human": 31,
     "closed_agent_assisted": 0,
     "opened_by_agent": 2,
-    "fix_referenced": 31,
+    "fix_referenced": 30,
     "doom_loop_ratio_7d": 1,
-    "agent_resolution_share": 0.059
+    "agent_resolution_share": 0.061
   },
   "pulls": {
-    "open": 0,
-    "merged": 90,
+    "open": 2,
+    "merged": 89,
     "open_agent_prs": 0,
     "merged_agent_prs": 4,
-    "merged_assisted_prs": 8,
-    "merged_human_prs": 78,
-    "median_hours_to_merge": 0.5
+    "merged_assisted_prs": 9,
+    "merged_human_prs": 76,
+    "median_hours_to_merge": 0.4
   },
   "attribution": {
     "basis": "measured",
@@ -53,21 +53,21 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 34,
+    "issues_sampled": 33,
     "pulls_sampled": 100,
     "commits_sampled": 100,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
-    "total_runs": 44,
-    "passing_runs": 43,
-    "pass_rate": 0.977,
+    "total_runs": 42,
+    "passing_runs": 41,
+    "pass_rate": 0.976,
     "failing_workflows": []
   },
   "delivery": {
     "releases_30d": 2,
     "deployment_frequency_band": "medium",
-    "median_lead_time_hours": 0.5,
+    "median_lead_time_hours": 0.4,
     "lead_time_band": "elite"
   },
   "readiness": {

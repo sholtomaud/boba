@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T20:35:47Z",
+  "generated_at": "2026-12-07T08:20:09Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -222,12 +222,12 @@
     "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
   },
   "sample": {
-    "resolved_issues": 34,
-    "window_days": 168
+    "resolved_issues": 33,
+    "window_days": 144
   },
   "people": {
-    "resolved": 32,
-    "median_elapsed_hours": 13.8,
+    "resolved": 31,
+    "median_elapsed_hours": 13.7,
     "hands_on_hours": {
       "low": 1,
       "high": 6
@@ -255,11 +255,11 @@
   },
   "quality": {
     "people": {
-      "linked_fix_share": 0.906,
+      "linked_fix_share": 0.903,
       "revert_rate": 0,
-      "reopen_rate": 0.031,
+      "reopen_rate": 0.032,
       "change_failure_rate": 0,
-      "median_hours_to_first_pr": 0.3,
+      "median_hours_to_first_pr": 0.4,
       "median_review_rounds": 0
     },
     "agents": {
@@ -281,19 +281,19 @@
   },
   "compliance": {
     "people": {
-      "prs": 78,
-      "conventional_title": 0.244,
-      "links_issue": 0.359,
+      "prs": 76,
+      "conventional_title": 0.25,
+      "links_issue": 0.368,
       "attributed": null,
-      "touches_tests": 0.208,
+      "touches_tests": 0.217,
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 12,
-      "conventional_title": 0.333,
+      "prs": 13,
+      "conventional_title": 0.385,
       "links_issue": 0,
-      "attributed": 0.667,
-      "touches_tests": 0.5,
+      "attributed": 0.692,
+      "touches_tests": 0.429,
       "ci_green_first_push": null
     }
   },
@@ -313,7 +313,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 6,
+      "days_elapsed": 7,
       "days_in_month": 31
     },
     "agentic": {
@@ -331,7 +331,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 6,
+      "days_elapsed": 7,
       "days_in_month": 31
     }
   },
@@ -351,7 +351,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 0,

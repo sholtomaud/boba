@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T21:07:15Z",
+  "generated_at": "2026-12-17T05:56:33Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/49905020692",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/49987711419",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -60,8 +60,8 @@
   },
   "ci": {
     "total_runs": 42,
-    "passing_runs": 41,
-    "pass_rate": 0.976,
+    "passing_runs": 42,
+    "pass_rate": 1,
     "failing_workflows": []
   },
   "delivery": {

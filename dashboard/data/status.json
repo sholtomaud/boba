@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T05:28:17Z",
+  "generated_at": "2026-12-18T12:51:38Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/50232446880",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/50299010506",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T22:02:40Z",
+  "generated_at": "2026-12-19T05:17:32Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -313,7 +313,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 18,
+      "days_elapsed": 19,
       "days_in_month": 31
     },
     "agentic": {
@@ -331,7 +331,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 18,
+      "days_elapsed": 19,
       "days_in_month": 31
     }
   },
@@ -351,7 +351,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 0,

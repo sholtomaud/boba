@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T21:39:25Z",
+  "generated_at": "2026-12-21T05:45:30Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "readiness": {
@@ -354,7 +354,7 @@
       "impact": "low",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Detected 16 agent-attributed PR(s) or issue resolution(s).",
+      "evidence": "Detected 17 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.pulls --repo .",

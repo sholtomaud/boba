@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T21:39:25Z",
+  "generated_at": "2026-12-21T05:45:30Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -285,15 +285,15 @@
       "conventional_title": 0.257,
       "links_issue": 0.378,
       "attributed": null,
-      "touches_tests": 0.182,
+      "touches_tests": 0.19,
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 14,
-      "conventional_title": 0.429,
+      "prs": 15,
+      "conventional_title": 0.467,
       "links_issue": 0,
-      "attributed": 0.714,
-      "touches_tests": 0.375,
+      "attributed": 0.733,
+      "touches_tests": 0.333,
       "ci_green_first_push": null
     }
   },
@@ -313,7 +313,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 20,
+      "days_elapsed": 21,
       "days_in_month": 31
     },
     "agentic": {
@@ -331,7 +331,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 20,
+      "days_elapsed": 21,
       "days_in_month": 31
     }
   },
@@ -351,7 +351,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 0,

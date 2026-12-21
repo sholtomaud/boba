@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T21:39:25Z",
+  "generated_at": "2026-12-21T05:45:30Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/50683456369",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/50737626341",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -38,10 +38,10 @@
   },
   "pulls": {
     "open": 2,
-    "merged": 88,
+    "merged": 89,
     "open_agent_prs": 0,
     "merged_agent_prs": 4,
-    "merged_assisted_prs": 10,
+    "merged_assisted_prs": 11,
     "merged_human_prs": 74,
     "median_hours_to_merge": 0.4
   },
@@ -65,7 +65,7 @@
     "failing_workflows": []
   },
   "delivery": {
-    "releases_30d": 2,
+    "releases_30d": 1,
     "deployment_frequency_band": "medium",
     "median_lead_time_hours": 0.4,
     "lead_time_band": "elite"

@@ -112,14 +112,10 @@ jobs:
           retention-days: 1
 
   # Everything that runs in Node (the scaffolder, the app's CLI and unit
-  # tests) on the other platforms developers use.
+  # tests) on Windows, where paths and shells differ from the Linux job above.
   cross-platform:
-    name: Unit tests (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2025, macos-26]
-    runs-on: ${{ matrix.os }}
+    name: Unit tests (windows-2025)
+    runs-on: windows-2025
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

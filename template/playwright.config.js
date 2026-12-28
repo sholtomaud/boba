@@ -102,8 +102,10 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
+      // Vite 8.4+ allows one preview server per project and mode, so this one
+      // needs a mode of its own to run beside the server above.
       command:
-        'npm run build -- --base /sub/path/ --outDir dist-subpath && npm run preview -- --base /sub/path/ --outDir dist-subpath --port 3001 --strictPort',
+        'npm run build -- --base /sub/path/ --outDir dist-subpath && npm run preview -- --base /sub/path/ --outDir dist-subpath --port 3001 --strictPort --mode subpath',
       url: 'http://localhost:3001/sub/path/',
       reuseExistingServer: !process.env.CI,
     },

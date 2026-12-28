@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T22:20:18Z",
+  "generated_at": "2026-12-28T06:43:37Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -222,11 +222,11 @@
     "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
   },
   "sample": {
-    "resolved_issues": 32,
-    "window_days": 131
+    "resolved_issues": 31,
+    "window_days": 130
   },
   "people": {
-    "resolved": 30,
+    "resolved": 29,
     "median_elapsed_hours": 13.8,
     "hands_on_hours": {
       "low": 1,
@@ -255,7 +255,7 @@
   },
   "quality": {
     "people": {
-      "linked_fix_share": 0.9,
+      "linked_fix_share": 0.897,
       "revert_rate": 0,
       "reopen_rate": 0,
       "change_failure_rate": 0,
@@ -289,11 +289,11 @@
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 15,
-      "conventional_title": 0.467,
+      "prs": 13,
+      "conventional_title": 0.538,
       "links_issue": 0,
-      "attributed": 0.733,
-      "touches_tests": 0.333,
+      "attributed": 0.923,
+      "touches_tests": 0.222,
       "ci_green_first_push": null
     }
   },
@@ -313,7 +313,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 27,
+      "days_elapsed": 28,
       "days_in_month": 31
     },
     "agentic": {
@@ -331,7 +331,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 27,
+      "days_elapsed": 28,
       "days_in_month": 31
     }
   },
@@ -351,7 +351,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 0,

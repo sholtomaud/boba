@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T22:20:18Z",
+  "generated_at": "2026-12-28T06:43:37Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/52180285432",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/52241728004",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -27,21 +27,21 @@
   },
   "issues": {
     "open": 0,
-    "closed": 32,
+    "closed": 31,
     "closed_by_agent": 2,
-    "closed_by_human": 30,
+    "closed_by_human": 29,
     "closed_agent_assisted": 0,
     "opened_by_agent": 2,
-    "fix_referenced": 29,
+    "fix_referenced": 28,
     "doom_loop_ratio_7d": null,
-    "agent_resolution_share": 0.063
+    "agent_resolution_share": 0.065
   },
   "pulls": {
     "open": 2,
-    "merged": 89,
+    "merged": 87,
     "open_agent_prs": 0,
-    "merged_agent_prs": 4,
-    "merged_assisted_prs": 11,
+    "merged_agent_prs": 1,
+    "merged_assisted_prs": 12,
     "merged_human_prs": 74,
     "median_hours_to_merge": 0.4
   },
@@ -53,7 +53,7 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 32,
+    "issues_sampled": 31,
     "pulls_sampled": 100,
     "commits_sampled": 100,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."

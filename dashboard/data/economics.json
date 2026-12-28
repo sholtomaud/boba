@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:43:37Z",
+  "generated_at": "2026-12-28T22:31:48Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -222,11 +222,11 @@
     "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
   },
   "sample": {
-    "resolved_issues": 31,
-    "window_days": 130
+    "resolved_issues": 30,
+    "window_days": 121
   },
   "people": {
-    "resolved": 29,
+    "resolved": 28,
     "median_elapsed_hours": 13.8,
     "hands_on_hours": {
       "low": 1,
@@ -255,7 +255,7 @@
   },
   "quality": {
     "people": {
-      "linked_fix_share": 0.897,
+      "linked_fix_share": 0.893,
       "revert_rate": 0,
       "reopen_rate": 0,
       "change_failure_rate": 0,
@@ -281,19 +281,19 @@
   },
   "compliance": {
     "people": {
-      "prs": 74,
-      "conventional_title": 0.257,
-      "links_issue": 0.378,
+      "prs": 73,
+      "conventional_title": 0.26,
+      "links_issue": 0.384,
       "attributed": null,
       "touches_tests": 0.19,
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 13,
-      "conventional_title": 0.538,
+      "prs": 14,
+      "conventional_title": 0.643,
       "links_issue": 0,
-      "attributed": 0.923,
-      "touches_tests": 0.222,
+      "attributed": 1,
+      "touches_tests": 0.111,
       "ci_green_first_push": null
     }
   },

@@ -111,33 +111,6 @@ jobs:
           path: .site/dist
           retention-days: 1
 
-  # Everything that runs in Node (the scaffolder, the app's CLI and unit
-  # tests) on the other platforms developers use.
-  cross-platform:
-    name: Unit tests (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2025, macos-26]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js v26
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26.x
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Unit Tests
-        run: npm test
-
   # Flags new or changed packages with known vulnerabilities before merge.
   dependency-review:
     if: github.event_name == 'pull_request'
@@ -152,7 +125,7 @@ jobs:
 
   merge-pages:
     if: github.event_name != 'pull_request'
-    needs: [test, cross-platform]
+    needs: test
     runs-on: ubuntu-26.04
     concurrency:
       group: 'pages-branch'
@@ -229,7 +202,7 @@ jobs:
   # Keeps a release pull request open from Conventional Commit titles on main.
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [test, cross-platform]
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T07:14:00Z",
+  "generated_at": "2026-12-29T20:00:10Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/52470942071",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/52602131728",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -21,28 +21,28 @@
       "JavaScript",
       "TypeScript"
     ],
-    "file_count": 103,
-    "test_file_count": 12,
+    "file_count": 118,
+    "test_file_count": 21,
     "zero_runtime_deps": true
   },
   "issues": {
-    "open": 0,
+    "open": 4,
     "closed": 29,
-    "closed_by_agent": 2,
-    "closed_by_human": 27,
+    "closed_by_agent": 7,
+    "closed_by_human": 22,
     "closed_agent_assisted": 0,
-    "opened_by_agent": 2,
-    "fix_referenced": 26,
-    "doom_loop_ratio_7d": null,
-    "agent_resolution_share": 0.069
+    "opened_by_agent": 11,
+    "fix_referenced": 27,
+    "doom_loop_ratio_7d": 1.8,
+    "agent_resolution_share": 0.241
   },
   "pulls": {
     "open": 1,
-    "merged": 89,
+    "merged": 90,
     "open_agent_prs": 0,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 16,
-    "merged_human_prs": 73,
+    "merged_assisted_prs": 21,
+    "merged_human_prs": 69,
     "median_hours_to_merge": 0.3
   },
   "attribution": {
@@ -53,19 +53,19 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 29,
+    "issues_sampled": 33,
     "pulls_sampled": 100,
     "commits_sampled": 100,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
   },
   "ci": {
     "total_runs": 40,
-    "passing_runs": 39,
-    "pass_rate": 0.975,
+    "passing_runs": 37,
+    "pass_rate": 0.925,
     "failing_workflows": []
   },
   "delivery": {
-    "releases_30d": 1,
+    "releases_30d": 3,
     "deployment_frequency_band": "medium",
     "median_lead_time_hours": 0.3,
     "lead_time_band": "elite"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T07:14:00Z",
+  "checked_at": "2026-12-29T20:00:10Z",
   "ok": true,
   "source": "local:proof-lock.json",
   "root_sha256": "64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254",
@@ -14,6 +14,15 @@
     "maxSkippedTests": 0
   },
   "added_test_files": [
+    "template/e2e/data-bind.spec.js",
+    "template/e2e/navigation.spec.js",
+    "template/e2e/service-worker.spec.js",
+    "template/e2e/todo-accessibility.spec.js",
+    "template/scripts/extensions.test.ts",
+    "template/scripts/routes.test.ts",
+    "template/src/core/bind.test.ts",
+    "template/src/core/router/router-navigation.test.ts",
+    "test/extensions.test.ts",
     "test/playwright-servers.test.ts"
   ],
   "authorized_changes": [],

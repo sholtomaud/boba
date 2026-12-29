@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T07:14:00Z",
+  "generated_at": "2026-12-29T20:00:10Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -223,10 +223,10 @@
   },
   "sample": {
     "resolved_issues": 29,
-    "window_days": 107
+    "window_days": 114
   },
   "people": {
-    "resolved": 27,
+    "resolved": 22,
     "median_elapsed_hours": 13.8,
     "hands_on_hours": {
       "low": 1,
@@ -240,7 +240,7 @@
     "agent_run_minutes_median": null
   },
   "agents": {
-    "resolved": 2,
+    "resolved": 7,
     "median_elapsed_hours": 0.3,
     "hands_on_hours": {
       "low": 0.25,
@@ -255,11 +255,11 @@
   },
   "quality": {
     "people": {
-      "linked_fix_share": 0.889,
+      "linked_fix_share": 0.909,
       "revert_rate": 0,
       "reopen_rate": 0,
       "change_failure_rate": 0,
-      "median_hours_to_first_pr": 6.3,
+      "median_hours_to_first_pr": 12.2,
       "median_review_rounds": 0
     },
     "agents": {
@@ -267,7 +267,7 @@
       "revert_rate": 0,
       "reopen_rate": 0,
       "change_failure_rate": 0,
-      "median_hours_to_first_pr": 0,
+      "median_hours_to_first_pr": 0.1,
       "median_review_rounds": 0
     },
     "best_in_class": {
@@ -281,19 +281,19 @@
   },
   "compliance": {
     "people": {
-      "prs": 73,
-      "conventional_title": 0.26,
-      "links_issue": 0.384,
+      "prs": 69,
+      "conventional_title": 0.304,
+      "links_issue": 0.391,
       "attributed": null,
-      "touches_tests": 0.158,
+      "touches_tests": 0.143,
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 16,
-      "conventional_title": 0.688,
-      "links_issue": 0,
+      "prs": 21,
+      "conventional_title": 0.762,
+      "links_issue": 0.238,
       "attributed": 1,
-      "touches_tests": 0.091,
+      "touches_tests": 0.375,
       "ci_green_first_push": null
     }
   },
@@ -301,17 +301,17 @@
     "human": {
       "budget": 5000,
       "spent": {
-        "low": 0,
-        "high": 0
+        "low": 118.75,
+        "high": 475
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 0,
-        "high": 0
+        "low": 4.09,
+        "high": 16.38
       },
       "projected_month_end": {
-        "low": 0,
-        "high": 0
+        "low": 126.94,
+        "high": 507.76
       },
       "days_elapsed": 29,
       "days_in_month": 31
@@ -319,17 +319,17 @@
     "agentic": {
       "budget": 50,
       "spent": {
-        "low": 0,
-        "high": 0
+        "low": 8,
+        "high": 80
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 0,
-        "high": 0
+        "low": 0.28,
+        "high": 2.76
       },
       "projected_month_end": {
-        "low": 0,
-        "high": 0
+        "low": 8.55,
+        "high": 85.52
       },
       "days_elapsed": 29,
       "days_in_month": 31
@@ -337,16 +337,16 @@
   },
   "savings": {
     "actual_monthly": {
-      "low": 0,
-      "high": 0
+      "low": 126.75,
+      "high": 555
     },
     "all_human_counterfactual": {
-      "low": 0,
-      "high": 0
+      "low": 760,
+      "high": 3420
     },
     "monthly_savings": {
-      "low": 0,
-      "high": 0
+      "low": 205,
+      "high": 3293.25
     }
   },
   "payoff": [
@@ -354,8 +354,8 @@
       "date": "2026-12-29",
       "readiness_score": 97,
       "monthly_savings": {
-        "low": 0,
-        "high": 0
+        "low": 205,
+        "high": 3293.25
       },
       "agent_change_failure_rate": 0
     }

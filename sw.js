@@ -27,6 +27,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.location.origin))
     return;
+  // The page asked for the server's own answer, not one from a cache.
+  if (request.cache === 'no-store') return;
 
   event.respondWith(
     fetch(request)

@@ -1,4 +1,4 @@
-import{t as e}from"./index-C9mH1Jtq.js";var t=`<div
+import{t as e}from"./index-CFdv_BzA.js";var t=`<div
   class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 transition-colors duration-200"
 >
   <div class="flex flex-col lg:flex-row gap-10">
@@ -366,6 +366,31 @@ router.registerRoute({ path: <span class="text-slate-200">'/user/:name'</span>, 
             <code class="font-mono">bind()</code> subscribes and unsubscribes
             with the component. Attributes and form fields can be bound too:
             <code class="font-mono">data-bind="disabled:isEmpty"</code>.
+          </p>
+        </div>
+
+        <div
+          class="bg-[var(--boba-surface)] p-5 rounded-xl border border-slate-200 dark:border-slate-800 mt-4"
+        >
+          <h3
+            class="font-bold text-slate-900 dark:text-slate-100 text-base mb-2"
+          >
+            Keep and Sync Data Offline
+          </h3>
+          <code
+            class="block text-xs font-mono text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-900/80 p-2 rounded-md mb-3"
+            >npm run boba -- add sync</code
+          >
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Copies in an optional <code class="font-mono">SyncedStore</code>: a
+            store that is kept in IndexedDB and sends changes made offline to
+            your server when the connection returns. See
+            <a
+              class="underline"
+              href="https://github.com/sholtomaud/boba#sync-offline-data"
+              >the README</a
+            >
+            for what the server needs.
           </p>
         </div>
       </section>

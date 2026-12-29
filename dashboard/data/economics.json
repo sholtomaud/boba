@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T22:31:48Z",
+  "generated_at": "2026-12-29T07:14:00Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -222,11 +222,11 @@
     "caveat": "Measured figures are lower-bound observations from the most recent GitHub records. Modeled figures ($, hands-on hours, budgets, savings) are ranges derived from the stated assumptions and price table; tune them in uplift.config.json → costs."
   },
   "sample": {
-    "resolved_issues": 30,
-    "window_days": 121
+    "resolved_issues": 29,
+    "window_days": 107
   },
   "people": {
-    "resolved": 28,
+    "resolved": 27,
     "median_elapsed_hours": 13.8,
     "hands_on_hours": {
       "low": 1,
@@ -255,11 +255,11 @@
   },
   "quality": {
     "people": {
-      "linked_fix_share": 0.893,
+      "linked_fix_share": 0.889,
       "revert_rate": 0,
       "reopen_rate": 0,
       "change_failure_rate": 0,
-      "median_hours_to_first_pr": 0.4,
+      "median_hours_to_first_pr": 6.3,
       "median_review_rounds": 0
     },
     "agents": {
@@ -285,15 +285,15 @@
       "conventional_title": 0.26,
       "links_issue": 0.384,
       "attributed": null,
-      "touches_tests": 0.19,
+      "touches_tests": 0.158,
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 14,
-      "conventional_title": 0.643,
+      "prs": 16,
+      "conventional_title": 0.688,
       "links_issue": 0,
       "attributed": 1,
-      "touches_tests": 0.111,
+      "touches_tests": 0.091,
       "ci_green_first_push": null
     }
   },
@@ -313,7 +313,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 28,
+      "days_elapsed": 29,
       "days_in_month": 31
     },
     "agentic": {
@@ -331,7 +331,7 @@
         "low": 0,
         "high": 0
       },
-      "days_elapsed": 28,
+      "days_elapsed": 29,
       "days_in_month": 31
     }
   },
@@ -351,7 +351,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 0,

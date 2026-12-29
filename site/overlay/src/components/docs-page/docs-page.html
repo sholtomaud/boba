@@ -346,6 +346,28 @@ router.registerRoute({ path: <span class="text-slate-200">'/user/:name'</span>, 
             </p>
           </div>
         </div>
+
+        <div
+          class="bg-[var(--boba-surface)] p-5 rounded-xl border border-slate-200 dark:border-slate-800 mt-4"
+        >
+          <h3
+            class="font-bold text-slate-900 dark:text-slate-100 text-base mb-2"
+          >
+            Bind Markup to a Store
+          </h3>
+          <code
+            class="block text-xs font-mono text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-900/80 p-2 rounded-md mb-3"
+            >&lt;p data-bind="count"&gt;&lt;/p&gt;<br />init() {
+            this.bind(appStore); }</code
+          >
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <code class="font-mono">data-bind</code> names the value an element
+            shows, so there is nothing to update by hand.
+            <code class="font-mono">bind()</code> subscribes and unsubscribes
+            with the component. Attributes and form fields can be bound too:
+            <code class="font-mono">data-bind="disabled:isEmpty"</code>.
+          </p>
+        </div>
       </section>
 
       <!-- Section 6: Deployment -->

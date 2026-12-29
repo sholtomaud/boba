@@ -16,6 +16,7 @@
 - [Quick Start](#quick-start)
 - [Project Structure](#project-structure)
 - [Anatomy of a Component](#anatomy-of-a-component)
+- [Binding Markup to a Store](#binding-markup-to-a-store)
 - [Routing](#routing)
 - [Global State](#global-state)
 - [How Components Talk to Each Other](#how-components-talk-to-each-other)
@@ -37,7 +38,7 @@
 - **A short, plain toolchain** — the browser cannot run TypeScript, so Vite serves the app in development and bundles it for production, and Tailwind compiles the styles. That is the whole build; there is no framework compiler or plugin stack on top.
 - **A router and a store, and that's it** — a lightweight regex-based client router and an `EventTarget`-backed global store cover the two things most small apps actually need.
 
-What Boba does not do: it has no data binding or declarative rendering. Components update their own DOM when state changes, which is simple and explicit but more code than a framework needs. See the [roadmap](TODO.md).
+What Boba does not do: it has no declarative rendering. [`data-bind`](#binding-markup-to-a-store) keeps text, attributes and form fields in step with a store, but there are no loops or conditionals in markup: a component adds and removes elements, such as the rows of a list, itself. See the [roadmap](TODO.md).
 
 Read more on the [website's About page](https://sholtomaud.github.io/boba/about).
 
@@ -73,6 +74,7 @@ src/
 │       └── home-page.ts    # Component class, wires html/css together
 ├── core/
 │   ├── base-component.ts   # BaseComponent — the class every component extends
+│   ├── bind.ts             # data-bind — shows store values in markup
 │   ├── store.ts            # Store — EventTarget-based state
 │   └── router/router.ts    # Lightweight client-side router
 ├── services/               # DOM-free logic: API calls, validation
@@ -135,7 +137,50 @@ Components render in the light DOM, so their CSS is part of the page. `BaseCompo
 
 ### When markup is dynamic
 
-Not every component is static markup. `todo-page` renders a list that changes with app state (add/toggle/delete/filter). Rather than building HTML strings with loops and conditionals in TypeScript, it defines a `<template>` for one list item inside its `.html` file, then clones and populates that template imperatively in `.ts` using standard DOM APIs (`cloneNode`, `classList`, `textContent`). See [`template/src/components/todo-page/`](template/src/components/todo-page/) for a complete example of this pattern.
+Not every component is static markup. `todo-page` renders a list that changes with app state (add/toggle/delete/filter). Rather than building HTML strings with loops and conditionals in TypeScript, it defines a `<template>` for one list item inside its `.html` file, then makes a copy per task with `fillTemplate()`, described below. See [`template/src/components/todo-page/`](template/src/components/todo-page/) for a complete example of this pattern.
+
+## Binding Markup to a Store
+
+`data-bind` in a component's `.html` names the value an element shows. `this.bind(store)` in `init()` fills those elements in, and again after every change to the [`Store`](#global-state):
+
+```html
+<!-- cart-summary.html -->
+<p data-bind="label"></p>
+<button data-bind="disabled:isEmpty">Check out</button>
+```
+
+```typescript
+// cart-summary.ts
+init() {
+  this.bind(cartStore, ({ items }) => ({
+    label: `${items.length} items`,
+    isEmpty: items.length === 0,
+  }));
+}
+```
+
+The function works out the values to show from the state. Leave it out to bind the keys of the state directly. An element can have several bindings, separated by spaces:
+
+| Binding | Effect |
+| --- | --- |
+| `label` | Sets the element's text. It is never parsed as HTML |
+| `disabled:isEmpty` | Sets an attribute; `false` and `null` remove it. `aria-*` attributes are set to `"false"` instead |
+| `value:name`, `checked:done` | Sets the current state of a form control |
+| `user:currentUser` | On a custom element that has a `user` property, sets the property, so it can be an object |
+
+- **There are no expressions.** Work the value out in the function and bind its name. A name that isn't among the values leaves the element as it is, so a component can call `bind()` once for each of several stores.
+- **It goes one way**, from the store to the page. Listen for events with `delegate()` and call `setState()`.
+- **Styling**: bind an attribute and select on it. With `data-done:completed`, that is `[data-done]` in CSS or `data-done:line-through` in Tailwind.
+- **Cleanup is automatic**: a removed component stops listening, and one that is moved or put back catches up. If your component overrides `disconnectedCallback()`, call `super.disconnectedCallback()` in it.
+- **Nested components** bind their own markup. A parent's bindings apply to the nested element, not to what is inside it.
+
+For the rows of a list, `fillTemplate()` copies a `<template>` and fills in the `data-bind` elements of the copy, once:
+
+```typescript
+import { fillTemplate } from '../../core/bind.ts';
+
+list.replaceChildren(...tasks.map((task) => fillTemplate(rowTemplate, task)));
+```
 
 ## Routing
 
@@ -319,6 +364,7 @@ Boba follows [Semantic Versioning](https://semver.org) from 1.0.0; changes are l
 - `BaseComponent` — the constructor, `init()`, `connected()`, `delegate()` and `:host` style scoping.
 - `Router` — `getInstance()`, `registerRoute()`, `start()`, `navigate()`, `notFound`, the `navigate` event, and what a routed component receives (`params`, `query`, and route parameters as properties).
 - `Store` — `getState()`, `setState()` and the `change` event.
+- Binding — `BaseComponent`'s `bind()`, the `data-bind` syntax and `fillTemplate()`.
 - The `npm run boba` commands and the shape of `manifest`'s output.
 - The `--base` build option as the one place the app's path is set.
 

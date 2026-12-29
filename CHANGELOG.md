@@ -2,6 +2,14 @@
 
 Notable changes to Boba. Versions follow [Semantic Versioning](https://semver.org); what counts as the public API is described under [Stability and Upgrades](README.md#stability-and-upgrades).
 
+## [1.0.2](https://github.com/sholtomaud/boba/compare/v1.0.1...v1.0.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* give the sub-path preview server its own Vite mode ([fb7e345](https://github.com/sholtomaud/boba/commit/fb7e345b74ad674e27878abc3c60c916acaf9c4d))
+* give the sub-path preview server its own Vite mode ([29150cf](https://github.com/sholtomaud/boba/commit/29150cf5a6627b25fac68d9de197c843e9d90fd1))
+
 ## [1.0.1](https://github.com/sholtomaud/boba/compare/v1.0.0...v1.0.1) (2026-11-30)
 
 

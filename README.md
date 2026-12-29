@@ -101,7 +101,7 @@ src/components/user-profile/
 :host {
   display: block;
 }
-h1 {
+:host h1 {
   color: blue;
 }
 ```
@@ -131,7 +131,7 @@ if (!customElements.get(UserProfileComponent.tagName)) {
 
 The `.html`/`.css` files are pulled in via Vite's [`?raw` import](https://vite.dev/guide/assets.html#importing-asset-as-string), so they stay plain, tool-friendly markup and CSS — no template-literal escaping, and syntax highlighting works as expected in your editor.
 
-`:host` in a component's CSS is automatically scoped to that component's tag name by `BaseComponent`, so styles don't leak across components even though everything renders in the light DOM.
+Components render in the light DOM, so their CSS is part of the page. `BaseComponent` rewrites `:host` to the component's tag name: `:host h1` becomes `user-profile h1` and matches only inside this component (including any components nested in it). A rule without `:host`, such as a bare `h1 { … }`, applies to the whole page, so start every selector with `:host`.
 
 ### When markup is dynamic
 
@@ -177,11 +177,23 @@ import { Store } from './core/store.ts';
 
 export const appStore = new Store({ count: 0 });
 
-// anywhere in a component:
-appStore.addEventListener('change', (e) => {
-  console.log('new state:', e.detail);
-});
+// anywhere:
 appStore.setState({ count: appStore.getState().count + 1 });
+```
+
+A shared store outlives the components that use it, so subscribe in `connected()` and unsubscribe in `disconnectedCallback()`, not in `init()`:
+
+```typescript
+#onChange = () => {
+  this.querySelector('.count')!.textContent = String(appStore.getState().count);
+};
+connected() {
+  appStore.addEventListener('change', this.#onChange);
+  this.#onChange(); // show the current state, which may have changed while disconnected
+}
+disconnectedCallback() {
+  appStore.removeEventListener('change', this.#onChange);
+}
 ```
 
 ## How Components Talk to Each Other
@@ -304,7 +316,7 @@ For **GitHub Pages** project sites the sub-path is the repository name. Build wi
 
 Boba follows [Semantic Versioning](https://semver.org) from 1.0.0; changes are listed in [`CHANGELOG.md`](CHANGELOG.md). The public API, which will not change incompatibly within a major version, is:
 
-- `BaseComponent` — the constructor, `init()`, `delegate()` and `:host` style scoping.
+- `BaseComponent` — the constructor, `init()`, `connected()`, `delegate()` and `:host` style scoping.
 - `Router` — `getInstance()`, `registerRoute()`, `start()`, `navigate()`, `notFound`, the `navigate` event, and what a routed component receives (`params`, `query`, and route parameters as properties).
 - `Store` — `getState()`, `setState()` and the `change` event.
 - The `npm run boba` commands and the shape of `manifest`'s output.
@@ -376,7 +388,7 @@ Workflow:
 
 4. Open a pull request against `main` describing what changed and why. Keep it focused: one concern per PR.
 
-The work remaining before 1.0.0 is listed in [`TODO.md`](TODO.md). Bugs and other ideas are tracked in [GitHub Issues](https://github.com/sholtomaud/boba/issues).
+The roadmap is in [`TODO.md`](TODO.md). Bugs and other ideas are tracked in [GitHub Issues](https://github.com/sholtomaud/boba/issues).
 
 ## License
 

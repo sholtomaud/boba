@@ -91,12 +91,69 @@ test('${name}', () => {
   ];
 }
 
-const ROUTE =
-  /router\.registerRoute\(\{\s*path:\s*'([^']+)',\s*component:\s*'([^']+)'[^}]*\}\);/g;
+// The parts of a source file that matter for finding where a call ends:
+// comments, strings and regular expressions (whose brackets don't count),
+// the start of a route registration, and brackets.
+const TOKEN = new RegExp(
+  [
+    /\/\/.*|\/\*[\s\S]*?\*\//,
+    /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/,
+    /(?<=(?:[(,=:[!&|?{};>]|\breturn)\s*)\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\//,
+    /router\.registerRoute(?=\()/,
+    /[()[\]{}]/,
+  ]
+    .map((part) => part.source)
+    .join('|'),
+  'g'
+);
+
+interface Route {
+  path: string;
+  component: string;
+  /** Offset in main.ts just after the call. */
+  end: number;
+}
+
+/** Finds the `router.registerRoute({ … })` calls, whatever their guards hold. */
+function findRoutes(main: string): Route[] {
+  const routes: Route[] = [];
+  let inCall = false;
+  let depth = 0;
+  let last = 0;
+  // The route object's own source, without comments or nested brackets, so
+  // that a `path:` inside a guard is not mistaken for the route's.
+  let own = '';
+  const property = (name: string) =>
+    own.match(new RegExp(`(?:^|,)\\s*${name}:\\s*(['"\`])(.+?)\\1`))?.[2];
+
+  for (const { 0: token, index } of main.matchAll(TOKEN)) {
+    if (inCall && depth === 2) {
+      own += main.slice(last, index);
+      if (/^['"`]/.test(token)) own += token;
+    }
+    last = index + token.length;
+
+    if (token === 'router.registerRoute' && !inCall) {
+      inCall = true;
+      own = '';
+    } else if (inCall && /^[([{]$/.test(token)) {
+      depth++;
+    } else if (inCall && /^[)\]}]$/.test(token) && --depth === 0) {
+      inCall = false;
+      const routePath = property('path');
+      const component = property('component');
+      if (routePath && component) {
+        const end = main[last] === ';' ? last + 1 : last;
+        routes.push({ path: routePath, component, end });
+      }
+    }
+  }
+  return routes;
+}
 
 function readRoutes(root: string) {
   const main = fs.readFileSync(path.join(root, 'src/main.ts'), 'utf8');
-  return { main, matches: [...main.matchAll(ROUTE)] };
+  return { main, routes: findRoutes(main) };
 }
 
 /** Registers a route for an existing component in `src/main.ts`. */
@@ -109,18 +166,17 @@ export function addRoute(
   if (!fs.existsSync(path.join(root, 'src/components', component))) {
     throw new Error(`No component "${component}" in src/components`);
   }
-  const { main, matches } = readRoutes(root);
-  if (matches.some((match) => match[1] === routePath)) {
+  const { main, routes } = readRoutes(root);
+  if (routes.some((route) => route.path === routePath)) {
     throw new Error(`Route ${routePath} is already registered`);
   }
-  const last = matches.at(-1);
+  const last = routes.at(-1);
   if (!last) throw new Error('No router.registerRoute(…) call in src/main.ts');
 
-  const end = last.index + last[0].length;
   const line = `\nrouter.registerRoute({ path: '${routePath}', component: '${component}' });`;
   fs.writeFileSync(
     path.join(root, 'src/main.ts'),
-    main.slice(0, end) + line + main.slice(end)
+    main.slice(0, last.end) + line + main.slice(last.end)
   );
   return `${routePath} -> ${component}`;
 }
@@ -144,8 +200,8 @@ export function manifest(root: string) {
     services: list('src/services')
       .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
       .map((file) => `src/services/${file}`),
-    routes: readRoutes(root).matches.map(([, routePath, component]) => ({
-      path: routePath,
+    routes: readRoutes(root).routes.map(({ path, component }) => ({
+      path,
       component,
     })),
   };

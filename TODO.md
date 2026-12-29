@@ -2,10 +2,6 @@
 
 `v1.0.0` is released. The supported install path is `npx github:sholtomaud/boba <app>`; publishing to npm is not planned, so releases are git tags and GitHub Releases managed by Release Please in `.github/workflows/ci.yml`.
 
-## Housekeeping
-
-- `[ ]` **Retire or update `docs/`.** The two dated review documents describe an earlier layout of the repository.
-
 ## Roadmap (after 1.0)
 
 - `[ ]` **Extensions.** Optional features added to an app by copying files into it, in keeping with "an app is a copy, not a dependency": `npm run boba -- add <name>`, fetched from this repository.

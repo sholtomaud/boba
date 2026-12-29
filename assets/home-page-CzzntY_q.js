@@ -1,4 +1,4 @@
-import{t as e}from"./index-CkAW1Ru6.js";var t=`<div
+import{t as e}from"./index-Cv5OtUc9.js";var t=`<div
   class="min-h-[calc(100vh-4rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200"
 >
   <div class="max-w-6xl mx-auto">

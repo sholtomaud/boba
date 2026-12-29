@@ -87,15 +87,22 @@ test('to-do list: filters say which is pressed, and clearing keeps focus', async
   await expect(filter('Completed')).toBeFocused();
 });
 
-test('to-do list: unticked tasks are readable in dark mode', async ({
-  page,
-}) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  const pageColor = await page
-    .locator('#task-list')
-    .evaluate((list) => getComputedStyle(list).color);
-  await expect(page.getByText('Explore the upgraded')).toHaveCSS(
-    'color',
-    pageColor
-  );
+test.describe('in dark mode', () => {
+  // Set before the page loads: switching later would fade the colours.
+  test.use({ colorScheme: 'dark' });
+
+  test('to-do list: unticked tasks use the page text colour', async ({
+    page,
+  }) => {
+    const task = page.getByText('Explore the upgraded');
+    await expect
+      .poll(() =>
+        task.evaluate(
+          (text) =>
+            getComputedStyle(text).color ===
+            getComputedStyle(text.closest('#task-list')).color
+        )
+      )
+      .toBe(true);
+  });
 });

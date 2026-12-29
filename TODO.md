@@ -4,10 +4,9 @@
 
 ## Roadmap (after 1.0)
 
-- `[ ]` **Extensions.** Optional features added to an app by copying files into it, in keeping with "an app is a copy, not a dependency": `npm run boba -- add <name>`, fetched from this repository.
+- `[ ]` **More extensions.** `npm run boba -- add <name>` copies an optional feature from `extensions/` into an app, in keeping with "an app is a copy, not a dependency". `sync` (offline data) is the first; still to do:
   - `tailwind` — Tailwind as an opt-in rather than part of the starter, which then ships plain CSS.
   - `pwa` — the web manifest, icons and service worker, moved out of the starter.
-  - `sync` — offline-first data: the `Store` API backed by IndexedDB, an outbox of changes made offline, and a small sync-adapter interface (pull since a checkpoint, push changes) with a REST adapter first. Conflict handling is one explicit rule (last write wins per record, with a hook to override), not CouchDB-style revision trees.
 - `[ ]` **Native binding and composition.** Close the gap with Mithril and fastn without adding a library:
   - attribute/property reflection (`observedAttributes`) so components can be configured from markup and from code;
   - `<template>` and `<slot>`-style children, so a parent can pass content to a child.

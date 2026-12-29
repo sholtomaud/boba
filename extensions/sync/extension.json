@@ -1,0 +1,10 @@
+{
+  "files": [
+    "src/core/sync/synced-store.ts",
+    "src/core/sync/synced-store.test.ts",
+    "src/core/sync/indexed-db.ts",
+    "src/core/sync/rest-adapter.ts",
+    "src/core/sync/rest-adapter.test.ts",
+    "e2e/sync.spec.js"
+  ]
+}

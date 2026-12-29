@@ -2,7 +2,7 @@
 // template with the site's own pages (site/overlay/) laid over it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { addRoute } from '../template/scripts/boba.ts';
+import { addExtension, addRoute } from '../template/scripts/boba.ts';
 
 const root = path.join(import.meta.dirname, '..');
 const out = path.join(root, '.site');
@@ -24,6 +24,13 @@ fs.cpSync(path.join(root, 'site', 'overlay'), out, { recursive: true });
 // The site's extra pages get their routes the way any app would add them.
 addRoute(out, '/docs', 'docs-page');
 addRoute(out, '/about', 'about-page');
+
+// The site doesn't use the extensions, so none of their code is in its build.
+// They are here for `site:check`, which type-checks them and runs their tests.
+const extensions = path.join(root, 'extensions');
+for (const name of fs.readdirSync(extensions)) {
+  await addExtension(out, name, extensions);
+}
 
 // On GitHub Actions, record which commit and run this build came from; the
 // home page shows it. Local builds have no such record and show nothing.

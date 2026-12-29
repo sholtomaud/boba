@@ -4,6 +4,7 @@
 //   npm run boba -- generate component <tag-name>
 //   npm run boba -- generate service <name>
 //   npm run boba -- add route <path> <tag-name>
+//   npm run boba -- add <extension>
 //   npm run boba -- manifest     Print the project's components, services and routes as JSON
 //   npm run boba -- mcp          Serve the commands above to AI assistants (Model Context Protocol, stdio)
 import fs from 'node:fs';
@@ -181,6 +182,48 @@ export function addRoute(
   return `${routePath} -> ${component}`;
 }
 
+/** Where `add <extension>` copies from: the current files in Boba's repository. */
+const EXTENSIONS =
+  'https://raw.githubusercontent.com/sholtomaud/boba/main/extensions';
+
+/**
+ * Copies an extension's files into the app, where they are the app's own code
+ * from then on. Its `extension.json` lists them. `from` is the URL or directory
+ * that holds the extensions. Writes either every file or, if one can't be
+ * fetched or already exists, none. Returns the files.
+ */
+export async function addExtension(
+  root: string,
+  name: string,
+  from: string = EXTENSIONS
+): Promise<string[]> {
+  if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)) {
+    throw new Error(`"${name}" is not a valid extension name`);
+  }
+  const read = async (file: string): Promise<string> => {
+    const source = `${from}/${name}/${file}`;
+    if (!/^https?:/.test(from)) return fs.readFileSync(source, 'utf8');
+    const response = await fetch(source);
+    if (!response.ok) throw new Error(`${source}: HTTP ${response.status}`);
+    return response.text();
+  };
+
+  const { files } = JSON.parse(await read('extension.json')) as {
+    files: string[];
+  };
+  for (const file of files) {
+    const relative = path.relative(root, path.resolve(root, file));
+    if (path.isAbsolute(relative) || relative.split(path.sep)[0] === '..') {
+      throw new Error(`${file} is outside the app`);
+    }
+    if (fs.existsSync(path.join(root, file))) {
+      throw new Error(`${file} already exists`);
+    }
+  }
+  const contents = await Promise.all(files.map(read));
+  return files.map((file, i) => write(root, file, contents[i]));
+}
+
 /** Describes the project, read from the source so it can't go stale. */
 export function manifest(root: string) {
   const list = (dir: string) =>
@@ -326,6 +369,8 @@ const USAGE = `Usage: npm run boba -- <command>
   generate component <tag-name>   Scaffold src/components/<tag-name>/
   generate service <name>         Scaffold src/services/<name>.ts and its test
   add route <path> <tag-name>     Register a route in src/main.ts
+  add <extension>                 Copy an optional feature into the app, e.g. sync
+                                  (--from <url or directory> to copy it from elsewhere)
   manifest                        Print components, services and routes as JSON
   mcp                             Serve these commands over the Model Context Protocol`;
 
@@ -340,6 +385,10 @@ export async function main(root: string, args: string[]): Promise<void> {
     done(generateService(root, rest[0]));
   } else if (command === 'add' && kind === 'route' && rest[1]) {
     console.log(`Added route ${addRoute(root, rest[0], rest[1])}`);
+  } else if (command === 'add' && kind && kind !== 'route' && !rest[0]) {
+    done(await addExtension(root, kind));
+  } else if (command === 'add' && kind && rest[0] === '--from' && rest[1]) {
+    done(await addExtension(root, kind, rest[1]));
   } else if (command === 'manifest') {
     console.log(JSON.stringify(manifest(root), null, 2));
   } else if (command === 'mcp') {

@@ -8,18 +8,14 @@
 # and no secrets, and wait for a person to merge them.
 version: 2
 updates:
+  # One pull request for both folders. CI runs the template's tests in the
+  # Playwright image named by the root package.json, so the two Playwright
+  # versions have to move together. The template's lockfile is what new apps
+  # install.
   - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
-  # The template's lockfile is what new apps install.
-  - package-ecosystem: npm
-    directory: /template
+    directories:
+      - /
+      - /template
     schedule:
       interval: weekly
     cooldown:

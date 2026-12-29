@@ -1,3 +1,6 @@
+import { applyBindings } from './bind.ts';
+import type { Store } from './store.ts';
+
 /**
  * Base class for Boba components: a Custom Element that renders its markup
  * and styles into the light DOM (no Shadow DOM, so global styles such as
@@ -38,6 +41,9 @@ export class BaseComponent extends HTMLElement {
   /** Set once the template is rendered and `init()` has run. */
   #rendered = false;
 
+  /** What `bind()` set up; each entry updates the page from one store. */
+  #bindings: { store: EventTarget; update: () => void }[] = [];
+
   /**
    * Custom Elements lifecycle. The first time the element is connected, it
    * renders the template and calls `init()`; on every connection it then
@@ -51,8 +57,21 @@ export class BaseComponent extends HTMLElement {
       this.#rendered = true;
       this.replaceChildren(this.template.content.cloneNode(true));
       this.init();
+    } else {
+      this.#bindings.forEach((binding) => this.#startBinding(binding));
     }
     this.connected();
+  }
+
+  /**
+   * Custom Elements lifecycle. Stops the updates set up by `bind()` until
+   * the element is connected again. A component that uses `bind()` and
+   * overrides this must call `super.disconnectedCallback()`.
+   */
+  disconnectedCallback() {
+    for (const { store, update } of this.#bindings) {
+      store.removeEventListener('change', update);
+    }
   }
 
   /**
@@ -71,6 +90,56 @@ export class BaseComponent extends HTMLElement {
    * working.
    */
   connected() {}
+
+  /**
+   * Shows a store's state in the elements that have a `data-bind` attribute,
+   * now and after every change. Call it once per store, in `init()`: it
+   * unsubscribes when the component is removed and resumes when it is
+   * connected again. See `bind.ts` for the attribute's syntax.
+   *
+   * @param store The store to follow.
+   * @param view Turns the state into the values to bind, for values that are
+   *   derived from it. Without it, the keys of the state are bound.
+   *
+   * @example
+   * // <p data-bind="label"></p> <button data-bind="disabled:isEmpty">
+   * this.bind(cart, ({ items }) => ({
+   *   label: `${items.length} items`,
+   *   isEmpty: items.length === 0,
+   * }));
+   */
+  bind<T extends object>(
+    store: Store<T>,
+    view: (state: T) => object = (state) => state
+  ) {
+    const update = () => {
+      // Only reached if a subclass forgot super.disconnectedCallback().
+      if (!this.isConnected) {
+        store.removeEventListener('change', update);
+        return;
+      }
+      applyBindings(this.#boundElements(), view(store.getState()));
+    };
+    const binding = { store, update };
+    this.#bindings.push(binding);
+    if (this.isConnected) this.#startBinding(binding);
+  }
+
+  #startBinding({ store, update }: { store: EventTarget; update: () => void }) {
+    store.addEventListener('change', update);
+    update();
+  }
+
+  /** This component's `data-bind` elements, without those of components in it. */
+  #boundElements() {
+    return [...this.querySelectorAll('[data-bind]')].filter((element) => {
+      let owner = element.parentElement;
+      while (owner && !(owner instanceof BaseComponent)) {
+        owner = owner.parentElement;
+      }
+      return owner === this;
+    });
+  }
 
   /**
    * Listens for an event on the component and calls `handler` when it comes

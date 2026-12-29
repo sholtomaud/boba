@@ -9,7 +9,6 @@
   - `pwa` — the web manifest, icons and service worker, moved out of the starter.
   - `sync` — offline-first data: the `Store` API backed by IndexedDB, an outbox of changes made offline, and a small sync-adapter interface (pull since a checkpoint, push changes) with a REST adapter first. Conflict handling is one explicit rule (last write wins per record, with a hook to override), not CouchDB-style revision trees.
 - `[ ]` **Native binding and composition.** Close the gap with Mithril and fastn without adding a library:
-  - a `data-bind` convention that wires elements to a `Store`, so components stop updating the DOM by hand;
   - attribute/property reflection (`observedAttributes`) so components can be configured from markup and from code;
   - `<template>` and `<slot>`-style children, so a parent can pass content to a child.
 - `[ ]` **Evaluate a real no-build mode (2.0 / breaking).** `1.0.0` shipped with Vite serving and bundling browser code and Node's built-in type stripping for unit tests and the CLI. Removing the bundler and transpiler altogether would mean:

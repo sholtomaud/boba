@@ -25,7 +25,8 @@ This is a minimalist template repository for building modern web applications us
   - `template/scripts/boba.ts`: The app's CLI (generators, manifest, MCP server).
   - `template/public/`: Static files, including the web manifest and service worker.
   - `template/e2e/`: End-to-end tests using Playwright.
-- `site/overlay/`: Pages only the Boba website has (home, docs, about, nav). `site/assemble.js` copies `template/` plus this overlay into `.site/` (git-ignored); that is what deploys to GitHub Pages.
+- `extensions/<name>/`: Optional features that `npm run boba -- add <name>` copies into an app. `extension.json` lists every file, at its path in the app. `test/extensions.test.ts` runs a new app's checks with each extension added; `npm run site:check` runs their end-to-end tests.
+- `site/overlay/`: Pages only the Boba website has (home, docs, about, nav). `site/assemble.js` copies `template/`, this overlay and the extensions into `.site/` (git-ignored); that is what deploys to GitHub Pages.
 - `test/`: Tests for the scaffolder.
 
 Root npm scripts delegate to the template's scripts (`npm run dev`, `build`, `lint`, `typecheck`, `format`).

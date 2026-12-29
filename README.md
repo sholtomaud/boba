@@ -23,6 +23,8 @@
 - [Services, Forms and API Calls](#services-forms-and-api-calls)
 - [The `boba` CLI](#the-boba-cli)
 - [Offline and Installable (PWA)](#offline-and-installable-pwa)
+- [Extensions](#extensions)
+  - [`sync`: Offline Data](#sync-offline-data)
 - [Available Scripts](#available-scripts)
 - [Testing](#testing)
 - [Deploying](#deploying)
@@ -290,13 +292,14 @@ Every app includes a small, dependency-free CLI ([`scripts/boba.ts`](template/sc
 npm run boba -- generate component user-card   # src/components/user-card/{.ts,.html,.css}
 npm run boba -- generate service cart-service  # src/services/cart-service.ts + unit test
 npm run boba -- add route /cart user-card      # registers the route in src/main.ts
+npm run boba -- add sync                       # copies in an optional feature, see Extensions
 npm run boba -- manifest                       # components, services and routes as JSON
 npm run boba -- mcp                            # the same, as an MCP server
 ```
 
 `manifest` is read from the source each time, so it cannot go stale — pipe it to a file if a tool wants one.
 
-`mcp` serves the generators and the manifest to AI coding assistants over the [Model Context Protocol](https://modelcontextprotocol.io) (stdio). To use it, register the command in your assistant's MCP settings, for example:
+`mcp` serves the generators (not extensions) and the manifest to AI coding assistants over the [Model Context Protocol](https://modelcontextprotocol.io) (stdio). To use it, register the command in your assistant's MCP settings, for example:
 
 ```json
 { "mcpServers": { "boba": { "command": "node", "args": ["scripts/boba.ts", "mcp"] } } }
@@ -311,7 +314,80 @@ Apps are installable and work offline with no plugin:
 - [`public/manifest.webmanifest`](template/public/manifest.webmanifest) and the icons in `public/` make the app installable. Replace `favicon.svg`, `icon-192.png` and `icon-512.png` with your own.
 - [`public/sw.js`](template/public/sw.js) is a ~50-line service worker, registered in production builds only. It always tries the network first, so a new deploy is picked up immediately, and falls back to its cache when offline. Pages are cached as they are visited.
 
+This makes the app itself open offline. For data that is changed offline, see the [`sync` extension](#sync-offline-data).
+
 To opt out, delete `sw.js` and its registration in `main.ts`.
+
+## Extensions
+
+An extension is an optional feature that most apps don't need. Adding one copies its files into your app, where they are yours to read and change, like the rest of it. An app without extensions contains none of their code.
+
+```bash
+npm run boba -- add sync
+```
+
+The files are downloaded from [`extensions/`](extensions/) on this repository's `main` branch. Nothing is written if one of them already exists in the app. To copy from somewhere else, such as a release tag or a directory of your own, add `--from`:
+
+```bash
+npm run boba -- add sync --from https://raw.githubusercontent.com/sholtomaud/boba/<tag>/extensions
+```
+
+### `sync`: Offline Data
+
+`SyncedStore` is a [`Store`](#global-state) whose state is kept in IndexedDB, so it survives a reload. Changes made offline wait on the device and are sent to your server when the connection returns.
+
+```typescript
+// src/stores/task-store.ts
+import { SyncedStore } from '../core/sync/synced-store.ts';
+import { restAdapter } from '../core/sync/rest-adapter.ts';
+
+export interface Task {
+  id: string;
+  text: string;
+}
+
+export const taskStore = await SyncedStore.open<{ tasks: Task[] }>({
+  name: 'my-app', // the IndexedDB database; use a different one for each user
+  collections: ['tasks'],
+  adapter: restAdapter('/api/changes'), // leave out to only keep data on the device
+});
+```
+
+Components use it as any other store, including with `bind()`:
+
+```typescript
+const { tasks } = taskStore.getState();
+taskStore.setState({ tasks: [...tasks, { id: crypto.randomUUID(), text }] });
+
+// taskStore.status is a Store too: { pending, syncing, error }
+this.bind(taskStore.status, ({ pending }) => ({
+  unsent: pending ? `${pending} changes not sent yet` : 'Up to date',
+}));
+```
+
+- **The state is lists of records**: plain JSON objects with a unique string `id`. `setState()` works out which records were added, changed or removed. A record that is missing from the new list is deleted, on the server too, so build the list from a fresh `getState()`, not from one read before an `await`.
+- **Order is not synced.** After a reload, records are in the order they were added on that device. Sort them by a field of your own if the order matters.
+- **It syncs** when the store opens, after each change, when the connection returns and when the user comes back to the tab. A failed attempt is retried after 5 seconds, then less and less often, up to every 5 minutes. Call `taskStore.sync()` to do it at any other time.
+- **Conflicts:** when a record was changed both here and elsewhere, the change with the later `updatedAt` replaces the other one, whole. That time comes from each device's clock. To decide differently, pass `onConflict`, which returns one of the two changes or a merged one:
+
+  ```typescript
+  onConflict: (local, remote) =>
+    local.value && remote.value
+      ? { ...local, value: { ...remote.value, ...local.value } }
+      : lastWriteWins(local, remote),
+  ```
+
+**The server** needs one URL for `restAdapter`. A change is `{ collection, id, value, updatedAt }`, where `value` is the record, or `null` if it was deleted.
+
+| Request | Answer |
+| --- | --- |
+| `GET /api/changes?since=<checkpoint>` | `{ changes, checkpoint }`: the latest version of every record that was saved or deleted after that checkpoint, and the checkpoint to send next time. Without `since`, every record |
+| `POST /api/changes` with `{ changes }` | Any 2xx status, once each change is saved or skipped. Skip a change if your version of the record has the same or a later `updatedAt` |
+
+Take the checkpoint from a counter that goes up with every saved change, not from `updatedAt`: a change made offline arrives long after the time it was made. If the server answers with an error, the changes stay on the device and are sent again, so skip a change you will never accept rather than failing the request.
+
+For an `Authorization` header, pass your own function in place of `fetch`: `restAdapter(url, (input, init) => fetch(input, { ...init, headers: { ...init?.headers, Authorization: token } }))`. For an API on another origin, add that origin to `connect-src` in the [Content Security Policy](#content-security-policy). For another kind of server, write an adapter: an object with `pull(since)` and `push(changes)`.
+
 
 ## Available Scripts
 
@@ -368,6 +444,8 @@ Boba follows [Semantic Versioning](https://semver.org) from 1.0.0; changes are l
 - The `npm run boba` commands and the shape of `manifest`'s output.
 - The `--base` build option as the one place the app's path is set.
 
+[Extensions](#extensions) are new and not part of this list yet.
+
 **A new app is a copy, not a dependency.** `create-boba-app` copies these files into your project and they are yours from then on: there is no `boba` package to update, and a newer Boba release does not change an existing app. To pick up a fix, compare your `src/core/` with the current [`template/src/core/`](template/src/core/) and apply what you want; the changelog says what changed and why.
 
 ## Developing Boba Itself
@@ -377,6 +455,7 @@ This repository holds the scaffolder, the app it scaffolds, and the Boba website
 ```
 bin/create-boba-app.js   # the scaffolder: copies template/ into a new directory
 template/                # the app, exactly as users get it
+extensions/              # optional features that `boba add <name>` copies into an app
 site/overlay/            # the website's own pages: home, docs, about, nav
 site/assemble.js         # builds the website's source in .site/ (template + overlay)
 test/                    # tests for the scaffolder

@@ -1,4 +1,5 @@
 import { BaseComponent } from '../../core/base-component.ts';
+import { fillTemplate } from '../../core/bind.ts';
 import { Store } from '../../core/store.ts';
 import template from './todo-page.html?raw';
 import style from './todo-page.css?raw';
@@ -19,6 +20,28 @@ const initialTasks: Task[] = [
   { id: 2, text: 'Explore the upgraded regex router', completed: false },
   { id: 3, text: 'Build a gorgeous state-driven interface', completed: false },
 ];
+
+function shownTasks({ tasks, filter }: TodoState) {
+  return tasks.filter(
+    (t) => filter === 'all' || t.completed === (filter === 'completed')
+  );
+}
+
+/** The values that `data-bind` attributes in todo-page.html refer to. */
+function view(state: TodoState) {
+  const { tasks, filter } = state;
+  const activeCount = tasks.filter((t) => !t.completed).length;
+  return {
+    activeCount,
+    totalCount: tasks.length,
+    remainingLabel: `${activeCount} active task${activeCount === 1 ? '' : 's'} remaining`,
+    noneCompleted: activeCount === tasks.length,
+    anyShown: shownTasks(state).length > 0,
+    showingAll: filter === 'all',
+    showingActive: filter === 'active',
+    showingCompleted: filter === 'completed',
+  };
+}
 
 export class TodoPageComponent extends BaseComponent {
   static tagName = 'todo-page';
@@ -48,14 +71,16 @@ export class TodoPageComponent extends BaseComponent {
   }
 
   init() {
-    // Subscribe to the store for automatic declarative updates
+    // Keep the data-bind elements up to date
+    this.bind(this.store, view);
+
     this.store.addEventListener('change', () => {
       // Persist state to localStorage
       localStorage.setItem(
         'boba-todo-state',
         JSON.stringify(this.store.getState())
       );
-      this.renderTasks();
+      this.renderTaskList();
     });
 
     // Register delegated event listeners (they survive DOM updates perfectly!)
@@ -79,7 +104,7 @@ export class TodoPageComponent extends BaseComponent {
     this.delegate('click', '#clear-completed-btn', () => this.clearCompleted());
 
     // Initial paint
-    this.renderTasks();
+    this.renderTaskList();
   }
 
   addTask() {
@@ -133,57 +158,11 @@ export class TodoPageComponent extends BaseComponent {
     )?.focus();
   }
 
-  private renderTasks() {
-    const { tasks, filter } = this.store.getState();
-
-    const filteredTasks = tasks.filter((t) => {
-      if (filter === 'active') return !t.completed;
-      if (filter === 'completed') return t.completed;
-      return true;
-    });
-
-    const activeCount = tasks.filter((t) => !t.completed).length;
-    const completedCount = tasks.filter((t) => t.completed).length;
-
-    this.renderFilterButtons(filter);
-
-    const activeCountEl = this.querySelector('[data-active-count]');
-    if (activeCountEl) activeCountEl.textContent = String(activeCount);
-
-    this.querySelector('#clear-completed-btn')?.classList.toggle(
-      'hidden',
-      completedCount === 0
-    );
-
-    this.renderTaskList(filteredTasks);
-
-    const remainingLabelEl = this.querySelector('[data-remaining-label]');
-    if (remainingLabelEl) {
-      remainingLabelEl.textContent = `${activeCount} active task${activeCount === 1 ? '' : 's'} remaining`;
-    }
-    const totalCountEl = this.querySelector('[data-total-count]');
-    if (totalCountEl) totalCountEl.textContent = String(tasks.length);
-  }
-
-  private renderFilterButtons(filter: TodoState['filter']) {
-    this.querySelectorAll('.filter-btn').forEach((btn) => {
-      const isActive = btn.getAttribute('data-filter') === filter;
-      btn.setAttribute('aria-pressed', String(isActive));
-      btn.classList.toggle('bg-white', isActive);
-      btn.classList.toggle('text-gray-900', isActive);
-      btn.classList.toggle('shadow-sm', isActive);
-      btn.classList.toggle('text-gray-500', !isActive);
-      btn.classList.toggle('hover:text-gray-900', !isActive);
-    });
-  }
-
-  private renderTaskList(filteredTasks: Task[]) {
-    const taskList = this.querySelector('#task-list');
-    const emptyState = this.querySelector('#empty-state');
-    const itemTemplate = this.querySelector(
+  private renderTaskList() {
+    const taskList = this.querySelector('#task-list')!;
+    const itemTemplate = this.querySelector<HTMLTemplateElement>(
       '#task-item-template'
-    ) as HTMLTemplateElement | null;
-    if (!taskList || !itemTemplate) return;
+    )!;
 
     // Rebuilding the list removes the focused control; note which one it was,
     // so keyboard users aren't sent back to the top of the page.
@@ -195,40 +174,21 @@ export class TodoPageComponent extends BaseComponent {
       ? '.delete-task'
       : '.task-checkbox';
 
-    taskList.innerHTML = '';
+    const tasks = shownTasks(this.store.getState());
+    taskList.replaceChildren(
+      ...tasks.map((task) =>
+        fillTemplate(itemTemplate, {
+          ...task,
+          deleteLabel: `Delete ${task.text}`,
+        })
+      )
+    );
 
-    if (filteredTasks.length === 0) {
-      emptyState?.classList.remove('hidden');
-      if (focused) this.focusCurrentFilter();
-      return;
-    }
-    emptyState?.classList.add('hidden');
-
-    for (const task of filteredTasks) {
-      const node = itemTemplate.content.cloneNode(true) as DocumentFragment;
-
-      const deleteEl = node.querySelector('.delete-task') as HTMLElement;
-      const checkboxEl = node.querySelector(
-        '.task-checkbox'
-      ) as HTMLInputElement;
-      const textEl = node.querySelector('.task-text') as HTMLElement;
-
-      checkboxEl.setAttribute('data-id', String(task.id));
-      checkboxEl.checked = task.completed;
-      deleteEl.setAttribute('data-id', String(task.id));
-      deleteEl.setAttribute('aria-label', `Delete ${task.text}`);
-      textEl.textContent = task.text;
-
-      textEl.classList.toggle('line-through', task.completed);
-      textEl.classList.toggle('text-gray-400', task.completed);
-      textEl.classList.toggle('font-normal', task.completed);
-
-      taskList.appendChild(node);
-    }
-
-    if (focused) {
+    if (focused && tasks.length === 0) {
+      this.focusCurrentFilter();
+    } else if (focused) {
       // The same row, or the new last row if the last one was removed.
-      const row = Math.min(focusedRow, filteredTasks.length - 1);
+      const row = Math.min(focusedRow, tasks.length - 1);
       taskList.children[row]
         .querySelector<HTMLElement>(focusedControl)
         ?.focus();

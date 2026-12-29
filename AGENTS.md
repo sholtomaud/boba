@@ -19,7 +19,7 @@ This is a minimalist template repository for building modern web applications us
 - `bin/create-boba-app.js`: The scaffolder. Copies `template/` into a new directory.
 - `template/`: The app, exactly as users get it — a neutral starter. Make app changes here.
   - `template/src/components/`: Web components, one directory per component (`.ts`, `.html`, `.css`).
-  - `template/src/core/`: `base-component.ts`, `store.ts` and `router/router.ts`.
+  - `template/src/core/`: `base-component.ts`, `bind.ts` (`data-bind`), `store.ts` and `router/router.ts`.
   - `template/src/services/`: DOM-free logic with unit tests alongside.
   - `template/src/main.ts`: Entry point; registers routes.
   - `template/scripts/boba.ts`: The app's CLI (generators, manifest, MCP server).
@@ -117,6 +117,7 @@ Keep the `Co-Authored-By:` (or `Assisted-by:`) trailer your agent adds to commit
 - Components are located in their own subdirectory within `template/src/components/`.
 - A component consists of a `.ts` file for the logic, which imports its `.html` and `.css` files as strings (`?raw`).
 - Components extend the `BaseComponent` class.
+- Show store values with `data-bind` in the `.html` and `this.bind(store)` in `init()`, rather than updating elements by hand. A component that overrides `disconnectedCallback()` calls `super.disconnectedCallback()`.
 - `npm run boba -- generate component <tag-name>` (in `template/`) scaffolds one.
 
 ## 7. Coding Style & Conventions

@@ -1,4 +1,4 @@
-import{t as e}from"./index-Cv5OtUc9.js";var t=`<div
+import{t as e}from"./index-C9mH1Jtq.js";var t=`<div
   class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 transition-colors duration-200"
 >
   <div class="flex flex-col lg:flex-row gap-10">
@@ -211,8 +211,11 @@ my-app/
             class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs"
             >BaseComponent</code
           >. To allow full integration with Tailwind CSS utility classes, Shadow
-          DOM is disabled in favor of Light DOM rendering with simulated style
-          scoping.
+          DOM is not used: components render in the light DOM, and
+          <code class="font-mono text-xs">:host</code> in their CSS is rewritten
+          to the component's tag name. Only selectors that start with
+          <code class="font-mono text-xs">:host</code> are scoped; any other
+          rule applies to the whole page.
         </p>
 
         <div
@@ -336,11 +339,34 @@ router.registerRoute({ path: <span class="text-slate-200">'/user/:name'</span>, 
             <p
               class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"
             >
-              Components subscribe inside
-              <code class="font-mono">init()</code> and update their own DOM on
-              changes.
+              Components subscribe in
+              <code class="font-mono">connected()</code>, unsubscribe in
+              <code class="font-mono">disconnectedCallback()</code>, and update
+              their own DOM on changes.
             </p>
           </div>
+        </div>
+
+        <div
+          class="bg-[var(--boba-surface)] p-5 rounded-xl border border-slate-200 dark:border-slate-800 mt-4"
+        >
+          <h3
+            class="font-bold text-slate-900 dark:text-slate-100 text-base mb-2"
+          >
+            Bind Markup to a Store
+          </h3>
+          <code
+            class="block text-xs font-mono text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-900/80 p-2 rounded-md mb-3"
+            >&lt;p data-bind="count"&gt;&lt;/p&gt;<br />init() {
+            this.bind(appStore); }</code
+          >
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <code class="font-mono">data-bind</code> names the value an element
+            shows, so there is nothing to update by hand.
+            <code class="font-mono">bind()</code> subscribes and unsubscribes
+            with the component. Attributes and form fields can be bound too:
+            <code class="font-mono">data-bind="disabled:isEmpty"</code>.
+          </p>
         </div>
       </section>
 

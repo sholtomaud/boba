@@ -1,4 +1,4 @@
-import{t as e}from"./index-Cv5OtUc9.js";var t=`<div
+import{t as e}from"./index-C9mH1Jtq.js";var t=`<div
   class="min-h-screen bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200"
 >
   <div class="max-w-5xl mx-auto">
@@ -166,8 +166,8 @@ import{t as e}from"./index-Cv5OtUc9.js";var t=`<div
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             An EventTarget-based store that emits change events, and a router
             with route parameters, query parsing, guards and lazy-loaded pages.
-            Components update their own DOM when state changes; there is no
-            automatic data binding.
+            The data-bind attribute shows store values in the page and keeps
+            them up to date.
           </p>
         </div>
         <div
@@ -208,7 +208,7 @@ import{t as e}from"./index-Cv5OtUc9.js";var t=`<div
               <span>•</span> Vite for dev server & bundling
             </li>
             <li class="flex items-center gap-2">
-              <span>•</span> DOM updated by hand
+              <span>•</span> Store values bound with data-bind
             </li>
           </ul>
         </div>

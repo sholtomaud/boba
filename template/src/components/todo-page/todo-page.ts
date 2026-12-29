@@ -63,7 +63,7 @@ export class TodoPageComponent extends BaseComponent {
     this.delegate('keypress', '#new-task-input', (e) => {
       if ((e as KeyboardEvent).key === 'Enter') this.addTask();
     });
-    this.delegate('click', '.toggle-task', (_, el) => {
+    this.delegate('change', '.task-checkbox', (_, el) => {
       const taskId = parseInt(el.getAttribute('data-id') || '0', 10);
       this.toggleTask(taskId);
     });
@@ -123,6 +123,14 @@ export class TodoPageComponent extends BaseComponent {
     const { tasks } = this.store.getState();
     const updated = tasks.filter((t) => !t.completed);
     this.store.setState({ tasks: updated });
+    // The button that was pressed is now hidden, so move focus off it.
+    this.focusCurrentFilter();
+  }
+
+  private focusCurrentFilter() {
+    this.querySelector<HTMLElement>(
+      '.filter-btn[aria-pressed="true"]'
+    )?.focus();
   }
 
   private renderTasks() {
@@ -160,6 +168,7 @@ export class TodoPageComponent extends BaseComponent {
   private renderFilterButtons(filter: TodoState['filter']) {
     this.querySelectorAll('.filter-btn').forEach((btn) => {
       const isActive = btn.getAttribute('data-filter') === filter;
+      btn.setAttribute('aria-pressed', String(isActive));
       btn.classList.toggle('bg-white', isActive);
       btn.classList.toggle('text-gray-900', isActive);
       btn.classList.toggle('shadow-sm', isActive);
@@ -176,10 +185,21 @@ export class TodoPageComponent extends BaseComponent {
     ) as HTMLTemplateElement | null;
     if (!taskList || !itemTemplate) return;
 
+    // Rebuilding the list removes the focused control; note which one it was,
+    // so keyboard users aren't sent back to the top of the page.
+    const focused = taskList.querySelector<HTMLElement>(':focus');
+    const focusedRow = [...taskList.children].findIndex((row) =>
+      row.contains(focused)
+    );
+    const focusedControl = focused?.matches('.delete-task')
+      ? '.delete-task'
+      : '.task-checkbox';
+
     taskList.innerHTML = '';
 
     if (filteredTasks.length === 0) {
       emptyState?.classList.remove('hidden');
+      if (focused) this.focusCurrentFilter();
       return;
     }
     emptyState?.classList.add('hidden');
@@ -187,32 +207,31 @@ export class TodoPageComponent extends BaseComponent {
     for (const task of filteredTasks) {
       const node = itemTemplate.content.cloneNode(true) as DocumentFragment;
 
-      const toggleEl = node.querySelector('.toggle-task') as HTMLElement;
       const deleteEl = node.querySelector('.delete-task') as HTMLElement;
-      const checkboxEl = node.querySelector('.checkbox') as HTMLElement;
-      const checkIconEl = node.querySelector('.check-icon') as HTMLElement;
+      const checkboxEl = node.querySelector(
+        '.task-checkbox'
+      ) as HTMLInputElement;
       const textEl = node.querySelector('.task-text') as HTMLElement;
 
-      toggleEl.setAttribute('data-id', String(task.id));
+      checkboxEl.setAttribute('data-id', String(task.id));
+      checkboxEl.checked = task.completed;
       deleteEl.setAttribute('data-id', String(task.id));
+      deleteEl.setAttribute('aria-label', `Delete ${task.text}`);
       textEl.textContent = task.text;
-
-      checkboxEl.classList.toggle('bg-green-500', task.completed);
-      checkboxEl.classList.toggle('border-green-500', task.completed);
-      checkboxEl.classList.toggle('text-white', task.completed);
-      checkboxEl.classList.toggle('border-gray-300', !task.completed);
-      checkboxEl.classList.toggle(
-        'group-hover:border-gray-400',
-        !task.completed
-      );
-      checkIconEl.classList.toggle('hidden', !task.completed);
 
       textEl.classList.toggle('line-through', task.completed);
       textEl.classList.toggle('text-gray-400', task.completed);
       textEl.classList.toggle('font-normal', task.completed);
-      textEl.classList.toggle('text-gray-800', !task.completed);
 
       taskList.appendChild(node);
+    }
+
+    if (focused) {
+      // The same row, or the new last row if the last one was removed.
+      const row = Math.min(focusedRow, filteredTasks.length - 1);
+      taskList.children[row]
+        .querySelector<HTMLElement>(focusedControl)
+        ?.focus();
     }
   }
 }

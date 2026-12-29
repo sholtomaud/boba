@@ -1,4 +1,3 @@
-import './styles/global.css';
 import { Router } from './core/router/router.ts';
 import './components/nav-page/nav-page.ts';
 
@@ -10,8 +9,9 @@ router.registerRoute({ path: '/users', component: 'users-page' });
 router.registerRoute({ path: '/user/:name', component: 'user-page' });
 router.start();
 
-// Offline support (production builds only, so it never caches dev modules).
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Offline support, only in a build, whose files are .js: in development this
+// file is served as main.ts, and nothing should be cached.
+if (import.meta.url.endsWith('.js') && 'serviceWorker' in navigator) {
   const firstVisit = !navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js');
   navigator.serviceWorker.ready.then(({ active }) => {

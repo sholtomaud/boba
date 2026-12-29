@@ -1,0 +1,2 @@
+# Prettier 3.10 cannot parse `declare module … with { … }` (TypeScript 7.1).
+src/text-modules.d.ts

@@ -1,7 +1,7 @@
 import { Router, type RouteLocation } from '../../core/router/router.ts';
 import { BaseComponent } from '../../core/base-component.ts';
-import template from './nav-page.html?raw';
-import style from './nav-page.css?raw';
+import template from './nav-page.html' with { type: 'text' };
+import style from './nav-page.css' with { type: 'text' };
 
 export class NavComponent extends BaseComponent {
   static tagName = 'app-nav';

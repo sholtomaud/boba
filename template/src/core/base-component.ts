@@ -3,12 +3,11 @@ import type { Store } from './store.ts';
 
 /**
  * Base class for Boba components: a Custom Element that renders its markup
- * and styles into the light DOM (no Shadow DOM, so global styles such as
- * Tailwind utilities apply).
+ * and styles into the light DOM (no Shadow DOM, so global styles apply).
  *
  * @example
- * import template from './my-card.html?raw';
- * import style from './my-card.css?raw';
+ * import template from './my-card.html' with { type: 'text' };
+ * import style from './my-card.css' with { type: 'text' };
  *
  * class MyCard extends BaseComponent {
  *   constructor() {
@@ -26,16 +25,16 @@ export class BaseComponent extends HTMLElement {
 
   /**
    * @param htmlContent The component's markup.
-   * @param cssContent The component's styles. `:host` is rewritten to the
-   *   element's tag name, which scopes rules like `:host h1 { … }` to this
-   *   component. Selectors without `:host` are global.
+   * @param cssContent The component's styles. They apply only inside the
+   *   component, through `@scope`; `:scope` is the element itself. Styles for
+   *   the whole app belong in `src/styles/global.css`.
    */
   constructor(htmlContent: string, cssContent: string) {
     super();
     const tagName = this.tagName.toLowerCase();
-    const scopedCss = cssContent.replace(/:host/g, tagName);
     this.template = document.createElement('template');
-    this.template.innerHTML = `<style>${scopedCss}</style>${htmlContent}`;
+    const style = cssContent && `@scope (${tagName}) {${cssContent}}`;
+    this.template.innerHTML = `<style>${style}</style>${htmlContent}`;
   }
 
   /** Set once the template is rendered and `init()` has run. */

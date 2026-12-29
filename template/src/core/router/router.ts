@@ -101,7 +101,7 @@ export class Router extends EventTarget {
 
   /**
    * The path the app is served from, with a trailing slash: `/`, or e.g.
-   * `/my-repo/` for a build made with `vite build --base /my-repo/`. It is
+   * `/my-repo/` for a build made with `npm run build -- --base /my-repo/`. It is
    * read from the page's `<base href>`, which index.html sets at build time.
    */
   get baseUrl(): string {

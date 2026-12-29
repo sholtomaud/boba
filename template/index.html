@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws:;"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';"
     />
     <meta name="theme-color" content="#0f172a" />
-    <!-- The path the app is served from, set at build time (vite build
-         --base). Relative URLs in the app, such as data/users.json, resolve
+    <!-- The path the app is served from, set at build time (npm run
+         build -- --base /path/). Relative URLs in the app, such as data/users.json, resolve
          from here whatever page is open. -->
     <base href="%BASE_URL%" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="src/styles/global.css" />
     <title>Boba App</title>
     <script type="module" src="src/main.ts"></script>
   </head>

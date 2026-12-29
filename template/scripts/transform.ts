@@ -1,0 +1,22 @@
+// The whole "toolchain" for browser code: remove the types and leave the rest
+// of each file as it was written. Used by serve.ts and build.ts.
+import { stripTypeScriptTypes } from 'node:module';
+
+/** TypeScript to the JavaScript a browser runs. Line and column don't change. */
+export const strip = (source: string) => stripTypeScriptTypes(source);
+
+/**
+ * Points relative imports at the `.js` files of a build. Static hosts send
+ * `.ts` as video (`video/mp2t`), which browsers refuse to run as a module.
+ */
+export const renameImports = (source: string) =>
+  source.replace(
+    /(\bfrom\s*|\bimport\s*\(?\s*)(['"`])(\.{1,2}\/[^'"`\n]*)\.ts\2/g,
+    '$1$2$3.js$2'
+  );
+
+/** Puts the path the app is served from into index.html's `<base href>`. */
+export function setBase(html: string, base: string) {
+  const path = `/${base}/`.replace(/\/+/g, '/');
+  return html.replace('%BASE_URL%', path);
+}

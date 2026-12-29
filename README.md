@@ -152,7 +152,7 @@ router.start();
 ```
 
 - **Lazy loading** — a route's component is imported from `src/components/<tag>/<tag>.ts` the first time it is shown.
-- **Links** — write plain `<a href="/docs">` anywhere. The router handles the click (no page reload); links with `target`, external links and ctrl/cmd-clicks are left to the browser. From code, call `Router.getInstance().navigate('/docs')`.
+- **Links** — write plain `<a href="/docs">` anywhere. The router handles the click (no page reload); links with `target`, external links and ctrl/cmd-clicks are left to the browser. From code, call `Router.getInstance().navigate('/docs')`. A new page opens at the top, or at the element a `#hash` names; `/docs/` is treated as `/docs` unless you register a route with the slash. If a link is clicked while a page is still loading, the last click wins.
 - **Parameters** — `/user/:name` matches `/user/ada`. The component receives the value as a property (`this.name`), plus `this.params` and `this.query` (the parsed query string), all set before `init()` runs.
 - **Guards** — `beforeEnter` runs before a route is shown. Return `false` to cancel, a path to redirect, or nothing to continue. It may be async.
 

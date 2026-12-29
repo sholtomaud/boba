@@ -1,11 +1,19 @@
-// Copies the app to dist/ with the types removed: one file out for each file
-// in, nothing bundled, minified or hashed.
+// Copies the app to dist/ with the types removed: one module out for each
+// module in, nothing bundled, minified or hashed. Two steps are there only to
+// load faster: markup and styles go into the module that imports them, and
+// index.html lists the first modules, so they download side by side.
 //
 //   node scripts/build.ts [--base /path/] [--outDir dist]
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { renameImports, setBase, strip } from './transform.ts';
+import {
+  inlineText,
+  renameImports,
+  setBase,
+  staticImports,
+  strip,
+} from './transform.ts';
 
 const NOT_SERVED = /\.(test|d)\.ts$/;
 
@@ -19,6 +27,17 @@ export function outputFolder(root: string, outDir: string): string {
     throw new Error(`--outDir must be a folder named dist…, not "${outDir}"`);
   }
   return out;
+}
+
+/** The modules that `file` needs before it can run, itself not included. */
+function dependencies(file: string, found = new Set<string>()): Set<string> {
+  for (const name of staticImports(fs.readFileSync(file, 'utf8'))) {
+    const dependency = path.join(path.dirname(file), name);
+    if (found.has(dependency)) continue;
+    found.add(dependency);
+    dependencies(dependency, found);
+  }
+  return found;
 }
 
 export function build(root: string, outDir: string, base = '/') {
@@ -36,17 +55,26 @@ export function build(root: string, outDir: string, base = '/') {
     const to = path.join(out, 'src', path.relative(src, from));
     fs.mkdirSync(path.dirname(to), { recursive: true });
     if (entry.name.endsWith('.ts')) {
-      const code = renameImports(strip(fs.readFileSync(from, 'utf8')));
+      const code = inlineText(
+        renameImports(strip(fs.readFileSync(from, 'utf8'))),
+        (name) => fs.readFileSync(path.join(entry.parentPath, name), 'utf8')
+      );
       fs.writeFileSync(to.replace(/\.ts$/, '.js'), code);
     } else {
       fs.copyFileSync(from, to);
     }
   }
 
+  const preloads = Array.from(
+    dependencies(path.join(out, 'src/main.js')),
+    (file) => `<link rel="modulepreload" href="${path.relative(out, file)}" />`
+  );
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   fs.writeFileSync(
     path.join(out, 'index.html'),
-    setBase(html, base).replace('src/main.ts', 'src/main.js')
+    setBase(html, base)
+      .replace('src/main.ts', 'src/main.js')
+      .replace('</head>', `${preloads.join('')}</head>`)
   );
 }
 

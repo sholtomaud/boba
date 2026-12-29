@@ -20,3 +20,21 @@ export function setBase(html: string, base: string) {
   const path = `/${base}/`.replace(/\/+/g, '/');
   return html.replace('%BASE_URL%', path);
 }
+
+/**
+ * Replaces native text imports with the text itself, which saves the browser
+ * a request per file and works in browsers without text imports.
+ * @param read Returns the content of an imported file.
+ */
+export const inlineText = (source: string, read: (file: string) => string) =>
+  source.replace(
+    /^import (\w+) from (['"])(\.[^'"]+)\2 with \{ type: (['"])text\4 \};/gm,
+    (_, name, _quote, file) => `const ${name} = ${JSON.stringify(read(file))};`
+  );
+
+/** The relative files a built module imports with `import` statements. */
+export const staticImports = (source: string): string[] =>
+  Array.from(
+    source.matchAll(/^(?:import|\})[^;'"]*['"](\.[^'"]+)['"]/gm),
+    (match) => match[1]
+  );

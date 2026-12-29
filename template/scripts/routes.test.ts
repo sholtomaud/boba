@@ -78,6 +78,12 @@ router.registerRoute({ path: '/', component: 'home-page' });`),
     );
   });
 
+  test('a long run of brackets is read in reasonable time', () => {
+    const started = performance.now();
+    routes(`const x = /${'[]'.repeat(28)}\n`);
+    assert.ok(performance.now() - started < 1000);
+  });
+
   test('add route goes after a guarded route and sees its path', () => {
     fs.writeFileSync(main(), GUARDED);
     assert.throws(() => addRoute(root, '/account', 'user-card'), /already/);

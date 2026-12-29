@@ -1,22 +1,10 @@
-<div
-  class="min-h-screen bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200"
->
-  <div class="max-w-5xl mx-auto">
+<div class="page">
+  <div>
     <!-- Hero Header -->
-    <header class="text-center mb-16">
-      <span
-        class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 mb-4 tracking-wide uppercase shadow-sm"
-      >
-        About Boba Framework
-      </span>
-      <h1
-        class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mb-6"
-      >
-        Simplicity in Every Bubble.
-      </h1>
-      <p
-        class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal"
-      >
+    <header>
+      <span class="badge"> About Boba Framework </span>
+      <h1>Simplicity in Every Bubble.</h1>
+      <p class="lead">
         A minimalist, standards-based way to build web apps: native Web
         Components in the browser, and TypeScript that Node.js runs without a
         compile step.
@@ -24,21 +12,12 @@
     </header>
 
     <!-- Bento Grid - Architectural Strengths -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+    <div class="columns strengths">
       <!-- Card 1: Standards-First -->
-      <div
-        class="bg-[var(--boba-surface)] p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between group shadow-sm"
-      >
+      <div class="card">
         <div>
-          <div
-            class="w-12 h-12 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg flex items-center justify-center mb-6"
-          >
-            <svg
-              class="w-6 h-6 stroke-current"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-            >
+          <div class="icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -46,37 +25,22 @@
               />
             </svg>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
-            Standards-First Philosophy
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <h3>Standards-First Philosophy</h3>
+          <p class="muted">
             Components are native Custom Elements with standard lifecycle
             callbacks and <code>&lt;template&gt;</code> elements. There is no
             framework runtime to load, and nothing to migrate when a framework
             changes its API.
           </p>
         </div>
-        <div
-          class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300"
-        >
-          Native Web Components Architecture
-        </div>
+        <div class="summary">Native Web Components Architecture</div>
       </div>
 
-      <!-- Card 2: Zero Build -->
-      <div
-        class="bg-[var(--boba-surface)] p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between group shadow-sm"
-      >
+      <!-- Card 2: Type stripping -->
+      <div class="card">
         <div>
-          <div
-            class="w-12 h-12 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg flex items-center justify-center mb-6"
-          >
-            <svg
-              class="w-6 h-6 stroke-current"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-            >
+          <div class="icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -84,37 +48,22 @@
               />
             </svg>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
-            No Compile Step in Node
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <h3>No Compile Step in Node</h3>
+          <p class="muted">
             Node.js v26+ strips types natively, so unit tests and the project
-            CLI run directly from TypeScript source. The browser code still goes
-            through Vite, which serves it in development and bundles it for
-            production.
+            CLI run directly from TypeScript source. For the browser, two short
+            scripts in your app serve and build it by removing the types. There
+            is no bundler.
           </p>
         </div>
-        <div
-          class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300"
-        >
-          Native Type Stripping for Tests & Tooling
-        </div>
+        <div class="summary">Native Type Stripping for Tests & Tooling</div>
       </div>
 
       <!-- Card 3: Secure & Tiny Attack Surface -->
-      <div
-        class="bg-[var(--boba-surface)] p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between group shadow-sm"
-      >
+      <div class="card">
         <div>
-          <div
-            class="w-12 h-12 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg flex items-center justify-center mb-6"
-          >
-            <svg
-              class="w-6 h-6 stroke-current"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-            >
+          <div class="icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -122,37 +71,22 @@
               />
             </svg>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
-            Minimal Attack Surface
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <h3>Minimal Attack Surface</h3>
+          <p class="muted">
             Nothing third-party ships to your users: an app has no runtime
-            dependencies. Development uses a short list of tools (Vite,
-            Tailwind, TypeScript, Playwright, oxlint, Prettier), which keeps the
-            dependency tree to audit small.
+            dependencies. Development uses a short list of tools (TypeScript,
+            Playwright, oxlint, Prettier), which keeps the dependency tree to
+            audit small.
           </p>
         </div>
-        <div
-          class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300"
-        >
-          Zero Runtime Dependencies
-        </div>
+        <div class="summary">Zero Runtime Dependencies</div>
       </div>
 
       <!-- Card 4: State & Routing -->
-      <div
-        class="bg-[var(--boba-surface)] p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col justify-between group shadow-sm"
-      >
+      <div class="card">
         <div>
-          <div
-            class="w-12 h-12 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg flex items-center justify-center mb-6"
-          >
-            <svg
-              class="w-6 h-6 stroke-current"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-            >
+          <div class="icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -160,118 +94,59 @@
               />
             </svg>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
-            State & Routing
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <h3>State & Routing</h3>
+          <p class="muted">
             An EventTarget-based store that emits change events, and a router
             with route parameters, query parsing, guards and lazy-loaded pages.
             The data-bind attribute shows store values in the page and keeps
             them up to date.
           </p>
         </div>
-        <div
-          class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center text-xs font-semibold text-slate-700 dark:text-slate-300"
-        >
-          Built on EventTarget & the History API
-        </div>
+        <div class="summary">Built on EventTarget & the History API</div>
       </div>
     </div>
 
     <!-- Comparison Section -->
-    <section
-      class="bg-[var(--boba-surface)] p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-16"
-    >
-      <h2
-        class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6 text-center sm:text-left"
-      >
-        How Boba Compares
-      </h2>
+    <section class="card">
+      <h2>How Boba Compares</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          class="bg-slate-50 dark:bg-slate-900/60 p-5 rounded-lg border border-slate-300 dark:border-slate-700"
-        >
-          <h4
-            class="text-base font-bold text-slate-900 dark:text-slate-100 mb-3"
-          >
-            Boba Framework
-          </h4>
-          <ul class="text-xs space-y-2.5 text-slate-700 dark:text-slate-300">
-            <li class="flex items-center gap-2">
-              <span>•</span> Light DOM, global styles apply
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> No framework runtime
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Vite for dev server & bundling
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Store values bound with data-bind
-            </li>
+      <div class="columns">
+        <div class="panel">
+          <h4>Boba Framework</h4>
+          <ul>
+            <li>Light DOM, global styles apply</li>
+            <li>No framework runtime</li>
+            <li>Dev server and build are short scripts</li>
+            <li>Store values bound with data-bind</li>
           </ul>
         </div>
 
-        <div
-          class="bg-slate-50 dark:bg-slate-900/40 p-5 rounded-lg border border-slate-200 dark:border-slate-800"
-        >
-          <h4
-            class="text-base font-bold text-slate-600 dark:text-slate-400 mb-3"
-          >
-            Lit / Stencil
-          </h4>
-          <ul class="text-xs space-y-2.5 text-slate-500 dark:text-slate-400">
-            <li class="flex items-center gap-2">
-              <span>•</span> Shadow DOM encapsulation
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Small runtime library
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Reactive templates
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Lit needs no build; Stencil compiles
-            </li>
+        <div class="panel">
+          <h4>Lit / Stencil</h4>
+          <ul>
+            <li>Shadow DOM encapsulation</li>
+            <li>Small runtime library</li>
+            <li>Reactive templates</li>
+            <li>Lit needs no build; Stencil compiles</li>
           </ul>
         </div>
 
-        <div
-          class="bg-slate-50 dark:bg-slate-900/40 p-5 rounded-lg border border-slate-200 dark:border-slate-800"
-        >
-          <h4
-            class="text-base font-bold text-slate-600 dark:text-slate-400 mb-3"
-          >
-            React / Vue / Angular
-          </h4>
-          <ul class="text-xs space-y-2.5 text-slate-500 dark:text-slate-400">
-            <li class="flex items-center gap-2">
-              <span>•</span> Framework runtime
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Declarative rendering
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Virtual DOM or compiler
-            </li>
-            <li class="flex items-center gap-2">
-              <span>•</span> Large ecosystem
-            </li>
+        <div class="panel">
+          <h4>React / Vue / Angular</h4>
+          <ul>
+            <li>Framework runtime</li>
+            <li>Declarative rendering</li>
+            <li>Virtual DOM or compiler</li>
+            <li>Large ecosystem</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- Developer Best Practices Guidance -->
-    <section
-      class="bg-[var(--boba-surface)] p-6 sm:p-8 rounded-xl border border-slate-200 dark:border-slate-800 mb-16"
-    >
-      <h3
-        class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-6 flex items-center gap-2"
-      >
+    <section class="card">
+      <h3>
         <svg
-          class="w-5 h-5 text-slate-700 dark:text-slate-300"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -285,50 +160,30 @@
         </svg>
         Styling Best Practices
       </h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div
-          class="bg-emerald-50 dark:bg-emerald-950/30 p-5 rounded-lg border border-emerald-200 dark:border-emerald-800/50"
-        >
-          <h5
-            class="font-bold text-emerald-800 dark:text-emerald-300 mb-2 flex items-center text-xs uppercase tracking-wider"
-          >
-            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span>
-            Recommended Practice
-          </h5>
-          <ul class="text-xs space-y-2 text-slate-700 dark:text-slate-300">
+      <div class="columns">
+        <div class="panel good">
+          <h5>Recommended Practice</h5>
+          <ul>
+            <li>Put shared colours and classes in global.css.</li>
             <li>
-              • Use global Tailwind CSS utility classes inside component markup.
+              Use
+              <code>:scope</code>
+              in a component's CSS to style the element itself.
             </li>
             <li>
-              • Use
-              <code
-                class="px-1 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 font-mono text-[11px]"
-                >:host</code
-              >
-              inside component style blocks.
+              Write plain selectors: each component's CSS is scoped to it.
             </li>
-            <li>• Prefix custom selectors with the component's tag name.</li>
           </ul>
         </div>
-        <div
-          class="bg-rose-50 dark:bg-rose-950/30 p-5 rounded-lg border border-rose-200 dark:border-rose-800/50"
-        >
-          <h5
-            class="font-bold text-rose-800 dark:text-rose-300 mb-2 flex items-center text-xs uppercase tracking-wider"
-          >
-            <span class="w-2 h-2 rounded-full bg-rose-500 mr-2"></span>
-            Avoid
-          </h5>
-          <ul class="text-xs space-y-2 text-slate-700 dark:text-slate-300">
+        <div class="panel bad">
+          <h5>Avoid</h5>
+          <ul>
             <li>
-              • Avoid un-scoped global element selectors like
-              <code
-                class="px-1 py-0.5 rounded bg-rose-100 dark:bg-rose-900/60 font-mono text-[11px]"
-                >h1 { ... }</code
-              >.
+              Do not style another component's markup with rules like
+              <code>user-card h1 { … }</code>.
             </li>
             <li>
-              • Do not import heavy 3rd party UI frameworks into custom element
+              Do not import heavy 3rd party UI frameworks into custom element
               roots.
             </li>
           </ul>
@@ -337,31 +192,17 @@
     </section>
 
     <!-- Footer -->
-    <footer
-      class="text-center pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400"
-    >
-      <p class="mb-3">
+    <footer>
+      <p>
         &copy; <span data-year></span> Boba Framework. Distributed under MIT
         License.
       </p>
-      <div class="flex items-center justify-center space-x-6">
-        <a
-          href="/"
-          class="hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-          >Home</a
-        >
+      <div class="links">
+        <a href="/">Home</a>
         <span>&bull;</span>
-        <a
-          href="/docs"
-          class="hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-          >Docs</a
-        >
+        <a href="/docs">Docs</a>
         <span>&bull;</span>
-        <a
-          href="/todo"
-          class="hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-          >To-Do Demo</a
-        >
+        <a href="/todo">To-Do Demo</a>
       </div>
     </footer>
   </div>

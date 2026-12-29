@@ -18,6 +18,8 @@ const FILES = {
   'src/a.ts':
     "import page from './a.html' with { type: 'text' };\nimport {\n  type B,\n  b,\n} from './b.ts';\nexport const a: B = b;\n",
   'src/b.ts': 'export type B = number;\nexport const b: B = 1;\n',
+  'src/styles/global.css': 'p {}\n',
+  'public/sw.js': 'const FILES = [];\n',
   'src/a.html': '<p>`${"$&\n',
   'src/a.test.ts': 'throw 1;\n',
 };
@@ -70,6 +72,17 @@ describe('build', () => {
       preloads.map((match) => match[1]),
       ['src/a.js', 'src/b.js']
     );
+  });
+
+  test('lists the files the service worker keeps for offline use', () => {
+    const files = JSON.parse(read('sw.js').match(/FILES = (.*);/)![1]);
+    assert.deepStrictEqual(files, [
+      './',
+      'src/a.js',
+      'src/b.js',
+      'src/main.js',
+      'src/styles/global.css',
+    ]);
   });
 });
 

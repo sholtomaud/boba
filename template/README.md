@@ -1,6 +1,6 @@
 # Boba App
 
-A web app built with [Boba](https://github.com/sholtomaud/boba): native Web Components and TypeScript, with no framework runtime. Vite serves and bundles the app; tests run on Node's native type stripping. Requires Node.js 26 or higher.
+A web app built with [Boba](https://github.com/sholtomaud/boba): native Web Components and TypeScript, with no framework runtime. There is no bundler: `scripts/serve.ts` and `scripts/build.ts` serve and build the app by removing the types, and tests run on Node's native type stripping. Requires Node.js 26 or higher, and for development Chrome 155, Firefox 153 or Safari 27.3.
 
 ```bash
 npm install

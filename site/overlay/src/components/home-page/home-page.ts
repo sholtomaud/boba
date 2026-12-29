@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../core/base-component.ts';
-import template from './home-page.html?raw';
-import style from './home-page.css?raw';
+import template from './home-page.html' with { type: 'text' };
+import style from './home-page.css' with { type: 'text' };
 
 interface BuildInfo {
   commit: string;
@@ -18,12 +18,13 @@ export class HomeComponent extends BaseComponent {
 
   async init() {
     // Written by site/assemble.js when the site is built on GitHub Actions.
-    let build: BuildInfo;
+    let build: BuildInfo | null;
     try {
       build = await (await fetch('data/build.json')).json();
     } catch {
-      return; // Not a deployed build.
+      return;
     }
+    if (!build) return; // Not a deployed build.
     const commit = this.querySelector<HTMLAnchorElement>('[data-commit]')!;
     commit.textContent = build.commit.slice(0, 7);
     commit.href = build.commitUrl;

@@ -4,7 +4,7 @@ Welcome, AI Agent! This file provides guidance for working with the `Boba` repos
 
 ## 1. Project Overview
 
-This is a minimalist template repository for building modern web applications using Web Components and TypeScript. It features a client-side router and a store. Unit tests and the CLI run on Node.js v26+ native type stripping with no compile step; Vite serves and bundles the browser code. Do not describe the project as "zero-build" or "no build": claims on the website and in the README must be true of the code as it is.
+This is a minimalist template repository for building modern web applications using Web Components and TypeScript. It features a client-side router and a store. Unit tests and the CLI run on Node.js v26+ native type stripping with no compile step; `template/scripts/serve.ts` and `template/scripts/build.ts` serve and build the browser code by removing the types; there is no bundler. Do not describe the project as "zero-build" or "no build", because publishing needs the build script: claims on the website and in the README must be true of the code as it is.
 
 ## 2. Key Technologies
 
@@ -17,11 +17,13 @@ This is a minimalist template repository for building modern web applications us
 ## 3. Directory Structure
 
 - `bin/create-boba-app.js`: The scaffolder. Copies `template/` into a new directory.
+- `bin/migrate.js`: Moves a 1.x app to 2.0; `MIGRATING.md` is its guide.
 - `template/`: The app, exactly as users get it — a neutral starter. Make app changes here.
   - `template/src/components/`: Web components, one directory per component (`.ts`, `.html`, `.css`).
   - `template/src/core/`: `base-component.ts`, `bind.ts` (`data-bind`), `store.ts` and `router/router.ts`.
   - `template/src/services/`: DOM-free logic with unit tests alongside.
   - `template/src/main.ts`: Entry point; registers routes.
+  - `template/scripts/serve.ts`, `build.ts` and `transform.ts`: The development server and the build. Dependency-free; keep them short.
   - `template/scripts/boba.ts`: The app's CLI (generators, manifest, MCP server).
   - `template/public/`: Static files, including the web manifest and service worker.
   - `template/e2e/`: End-to-end tests using Playwright.
@@ -110,13 +112,15 @@ Keep the `Co-Authored-By:` (or `Assisted-by:`) trailer your agent adds to commit
 
 - Client-side routing is handled by the `Router` class in `template/src/core/router/router.ts`.
 - Routes are defined and registered in `template/src/main.ts`.
-- The path the app is served from is set at build time (`vite build --base /path/`). Vite writes it into the `<base href>` in `template/index.html`, and the router reads it from there. There is no runtime detection.
+- The path the app is served from is set at build time (`npm run build -- --base /path/`). The build writes it into the `<base href>` in `template/index.html`, and the router reads it from there. There is no runtime detection.
 - The router handles clicks on in-app links itself; components should not add their own link handlers.
 
 ## 6. Component Structure
 
 - Components are located in their own subdirectory within `template/src/components/`.
-- A component consists of a `.ts` file for the logic, which imports its `.html` and `.css` files as strings (`?raw`).
+- A component consists of a `.ts` file for the logic, which imports its `.html` and `.css` files as strings (`with { type: 'text' }`).
+- A component's CSS is wrapped in `@scope`, so it applies only inside the component; `:scope` is the element. Shared rules go in `template/src/styles/global.css`.
+- Browser code cannot import npm packages: nothing resolves them.
 - Components extend the `BaseComponent` class.
 - Show store values with `data-bind` in the `.html` and `this.bind(store)` in `init()`, rather than updating elements by hand. A component that overrides `disconnectedCallback()` calls `super.disconnectedCallback()`.
 - `npm run boba -- generate component <tag-name>` (in `template/`) scaffolds one.

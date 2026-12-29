@@ -37,10 +37,10 @@
 
 - **No framework runtime** — components are native Custom Elements with `<template>` elements and standard lifecycle callbacks. The only code that reaches the browser is yours plus a router, a store and a base class you can read in a sitting. An app has zero runtime dependencies.
 - **No compile step in Node** — Node.js v26+ strips types natively, so unit tests and the project CLI run straight from TypeScript source.
-- **A short, plain toolchain** — the browser cannot run TypeScript, so Vite serves the app in development and bundles it for production, and Tailwind compiles the styles. That is the whole build; there is no framework compiler or plugin stack on top.
+- **No bundler** — the browser cannot run TypeScript, so two short scripts in your app serve and build it by removing the types. Each module you write is one module in the browser. Styles are plain CSS.
 - **A router and a store, and that's it** — a lightweight regex-based client router and an `EventTarget`-backed global store cover the two things most small apps actually need.
 
-What Boba does not do: it has no declarative rendering. [`data-bind`](#binding-markup-to-a-store) keeps text, attributes and form fields in step with a store, but there are no loops or conditionals in markup: a component adds and removes elements, such as the rows of a list, itself. See the [roadmap](TODO.md).
+What Boba does not do: browser code can't import npm packages, because nothing resolves them, and it has no declarative rendering. [`data-bind`](#binding-markup-to-a-store) keeps text, attributes and form fields in step with a store, but there are no loops or conditionals in markup: a component adds and removes elements, such as the rows of a list, itself. See the [roadmap](TODO.md).
 
 Read more on the [website's About page](https://sholtomaud.github.io/boba/about).
 
@@ -55,11 +55,14 @@ npm install
 npm start
 ```
 
-This drops you into a ready-to-go Boba project (see [Project Structure](#project-structure)) with a dev server running on Vite.
+This drops you into a ready-to-go Boba project (see [Project Structure](#project-structure)) with a development server running.
 
 ### Prerequisites
 
 - Node.js v26 (LTS) or higher
+- For development, Chrome 155, Firefox 153 or Safari 27.3, or newer. A production build runs in Chrome 118, Firefox 146 and Safari 17.4 and newer (Safari 26.0 to 26.3 don't apply component CSS to text fields)
+
+Moving an app from 1.x? See [`MIGRATING.md`](MIGRATING.md).
 
 ## Project Structure
 
@@ -67,12 +70,14 @@ This drops you into a ready-to-go Boba project (see [Project Structure](#project
 index.html                  # Entry page; sets the app's base URL
 public/                     # Static files: icons, web manifest, service worker, data
 scripts/boba.ts             # Project CLI: generators, manifest, MCP server
+scripts/serve.ts            # Development server
+scripts/build.ts            # Production build
 e2e/                        # Playwright end-to-end tests
 src/
 ├── components/             # Your app's web components, one folder per component
 │   └── home-page/
 │       ├── home-page.html  # Markup
-│       ├── home-page.css   # Styles (:host-scoped)
+│       ├── home-page.css   # Styles, for this component only
 │       └── home-page.ts    # Component class, wires html/css together
 ├── core/
 │   ├── base-component.ts   # BaseComponent — the class every component extends
@@ -80,7 +85,7 @@ src/
 │   ├── store.ts            # Store — EventTarget-based state
 │   └── router/router.ts    # Lightweight client-side router
 ├── services/               # DOM-free logic: API calls, validation
-├── styles/                 # Global CSS (Tailwind entry point)
+├── styles/                 # Global CSS: colours, a reset, shared classes
 └── main.ts                 # Entry point: registers routes, boots the router
 ```
 
@@ -102,10 +107,10 @@ src/components/user-profile/
 
 ```css
 /* user-profile.css */
-:host {
+:scope {
   display: block;
 }
-:host h1 {
+h1 {
   color: blue;
 }
 ```
@@ -113,8 +118,8 @@ src/components/user-profile/
 ```typescript
 // user-profile.ts
 import { BaseComponent } from '../../core/base-component.ts';
-import template from './user-profile.html?raw';
-import style from './user-profile.css?raw';
+import template from './user-profile.html' with { type: 'text' };
+import style from './user-profile.css' with { type: 'text' };
 
 export class UserProfileComponent extends BaseComponent {
   static tagName = 'user-profile';
@@ -133,9 +138,9 @@ if (!customElements.get(UserProfileComponent.tagName)) {
 }
 ```
 
-The `.html`/`.css` files are pulled in via Vite's [`?raw` import](https://vite.dev/guide/assets.html#importing-asset-as-string), so they stay plain, tool-friendly markup and CSS — no template-literal escaping, and syntax highlighting works as expected in your editor.
+The `.html`/`.css` files are pulled in with the browser's own [text imports](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/import/with), so they stay plain, tool-friendly markup and CSS — no template-literal escaping, and syntax highlighting works as expected in your editor.
 
-Components render in the light DOM, so their CSS is part of the page. `BaseComponent` rewrites `:host` to the component's tag name: `:host h1` becomes `user-profile h1` and matches only inside this component (including any components nested in it). A rule without `:host`, such as a bare `h1 { … }`, applies to the whole page, so start every selector with `:host`.
+Components render in the light DOM, so the classes in `src/styles/global.css` work in them. `BaseComponent` puts a component's own CSS in an [`@scope`](https://developer.mozilla.org/docs/Web/CSS/@scope) rule: `h1` matches only inside this component (including any components nested in it), and `:scope` is the element itself. Rules for the whole page belong in `global.css`.
 
 ### When markup is dynamic
 
@@ -172,7 +177,7 @@ The function works out the values to show from the state. Leave it out to bind t
 
 - **There are no expressions.** Work the value out in the function and bind its name. A name that isn't among the values leaves the element as it is, so a component can call `bind()` once for each of several stores.
 - **It goes one way**, from the store to the page. Listen for events with `delegate()` and call `setState()`.
-- **Styling**: bind an attribute and select on it. With `data-done:completed`, that is `[data-done]` in CSS or `data-done:line-through` in Tailwind.
+- **Styling**: bind an attribute and select on it. With `data-done:completed`, that is `[data-done]` in CSS.
 - **Cleanup is automatic**: a removed component stops listening, and one that is moved or put back catches up. If your component overrides `disconnectedCallback()`, call `super.disconnectedCallback()` in it.
 - **Nested components** bind their own markup. A parent's bindings apply to the nested element, not to what is inside it.
 
@@ -312,7 +317,7 @@ Because the script lives in your project, you can change what it generates.
 Apps are installable and work offline with no plugin:
 
 - [`public/manifest.webmanifest`](template/public/manifest.webmanifest) and the icons in `public/` make the app installable. Replace `favicon.svg`, `icon-192.png` and `icon-512.png` with your own.
-- [`public/sw.js`](template/public/sw.js) is a ~50-line service worker, registered in production builds only. It always tries the network first, so a new deploy is picked up immediately, and falls back to its cache when offline. Pages are cached as they are visited.
+- [`public/sw.js`](template/public/sw.js) is a short service worker, registered in production builds only. It always tries the network first, so a new deploy is picked up immediately, and falls back to its cache when offline. The build gives it a list of the app's modules, so every page opens offline after the first visit. Data is cached as it is requested.
 
 This makes the app itself open offline. For data that is changed offline, see the [`sync` extension](#sync-offline-data).
 
@@ -393,8 +398,8 @@ For an `Authorization` header, pass your own function in place of `fetch`: `rest
 
 | Script | Description |
 | --- | --- |
-| `npm run dev` / `npm start` | Start the Vite dev server (`--host`, so it's reachable from other devices/containers on your network) |
-| `npm run build` | Build optimized static assets into `dist/` |
+| `npm run dev` / `npm start` | Start the development server, which reloads the page when a file changes. Add `-- --host` to reach it from other devices or from outside a container |
+| `npm run build` | Write the app to `dist/`, with the types removed |
 | `npm run preview` | Serve the production build locally |
 | `npm test` | Run unit tests (`node --test`) |
 | `npm run e2e` | Run the Playwright end-to-end suite |
@@ -405,7 +410,7 @@ For an `Authorization` header, pass your own function in place of `fetch`: `rest
 ## Testing
 
 - **Unit tests** run directly on TypeScript source via `node --test` — no compilation step.
-- **End-to-end tests** use [Playwright](https://playwright.dev/), covering both the Vite dev server and a production build in Chromium, plus the production build in Firefox and WebKit when those browsers are installed (`npx playwright install`; CI always runs all three). Every run captures a screenshot per test into the HTML report (`playwright-report/index.html`), so you can visually confirm a change works, not just that assertions passed.
+- **End-to-end tests** use [Playwright](https://playwright.dev/), covering both the development server and a production build in Chromium, plus the production build in Firefox and WebKit when those browsers are installed (`npx playwright install`; CI always runs all three). Every run captures a screenshot per test into the HTML report (`playwright-report/index.html`), so you can visually confirm a change works, not just that assertions passed.
 
 ```bash
 npm test
@@ -417,7 +422,7 @@ npm run e2e
 
 ## Deploying
 
-`npm run build` produces a static `dist/` to serve from the root of a domain. The host must serve `index.html` for unknown paths so deep links reach the router.
+`npm run build` produces a static `dist/` to serve from the root of a domain. The host must serve `index.html` for unknown paths so deep links reach the router. Files keep their own names, without a hash, so don't tell browsers to cache them for long: they could mix old and new files after a deploy.
 
 If the app is served from a sub-path, say so when building:
 
@@ -437,7 +442,7 @@ For **GitHub Pages** project sites the sub-path is the repository name. Build wi
 
 Boba follows [Semantic Versioning](https://semver.org) from 1.0.0; changes are listed in [`CHANGELOG.md`](CHANGELOG.md). The public API, which will not change incompatibly within a major version, is:
 
-- `BaseComponent` — the constructor, `init()`, `connected()`, `delegate()` and `:host` style scoping.
+- `BaseComponent` — the constructor, `init()`, `connected()`, `delegate()`, and CSS that applies only inside the component, with `:scope` as the element.
 - `Router` — `getInstance()`, `registerRoute()`, `start()`, `navigate()`, `notFound`, the `navigate` event, and what a routed component receives (`params`, `query`, and route parameters as properties).
 - `Store` — `getState()`, `setState()` and the `change` event.
 - Binding — `BaseComponent`'s `bind()`, the `data-bind` syntax and `fillTemplate()`.
@@ -471,14 +476,14 @@ The website is that same app with a few pages laid over it, so it always runs on
 | `npm run site:build` | Assemble and build the site into `.site/dist/` |
 | `npm run site:check` | Assemble, type-check and run the app's and the site's e2e tests against it |
 
-When the site is assembled on GitHub Actions, the commit and workflow run are recorded in `data/build.json`, and the home page shows them. Local builds have no record and show no status.
+When the site is assembled on GitHub Actions, the commit and workflow run are recorded in `data/build.json`, and the home page shows them. Local builds record nothing and show no status.
 
 A `Makefile` runs everything inside a reproducible container (via Apple's `container` CLI), so contributors don't need Node or Playwright installed on the host:
 
 ```bash
 make image       # build the dev container image (once, or after Containerfile changes)
 make install     # npm install, inside the container
-make dev         # Vite dev server on http://localhost:5173
+make dev         # development server on http://localhost:5173
 make build-app   # production build
 make test-unit   # unit tests
 make test        # Playwright e2e tests
@@ -494,7 +499,7 @@ Contributions are welcome. Boba's value is what it leaves out, so the bar for a 
 
 - **Platform first.** Prefer a browser or Node built-in over a dependency, and a few lines of code over a plugin. New dependencies need a strong reason.
 - **Runs under Node's type stripping.** Code must run under Node's native type stripping: erasable TypeScript syntax only, and `.ts` extensions on every import.
-- **One component, one folder.** `name.ts`, `name.html`, `name.css`; kebab-case tag names; styles scoped with `:host`.
+- **One component, one folder.** `name.ts`, `name.html`, `name.css`; kebab-case tag names; plain selectors in the CSS, which is scoped to the component.
 - **Logic without the DOM goes in `src/services/`** with a `node --test` unit test next to it. Behaviour in the browser is covered by a Playwright test in `e2e/`.
 
 Workflow:

@@ -33,20 +33,21 @@ for (const name of fs.readdirSync(extensions)) {
 }
 
 // On GitHub Actions, record which commit and run this build came from; the
-// home page shows it. Local builds have no such record and show nothing.
+// home page shows it. Local builds record null, and the page shows nothing.
 const { GITHUB_SHA, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } =
   process.env;
-if (GITHUB_SHA) {
-  const repo = `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}`;
-  fs.writeFileSync(
-    path.join(out, 'public', 'data', 'build.json'),
-    JSON.stringify({
+const repo = `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}`;
+const build = GITHUB_SHA
+  ? {
       commit: GITHUB_SHA,
       commitUrl: `${repo}/commit/${GITHUB_SHA}`,
       runUrl: `${repo}/actions/runs/${GITHUB_RUN_ID}`,
       builtAt: new Date().toISOString(),
-    })
-  );
-}
+    }
+  : null;
+fs.writeFileSync(
+  path.join(out, 'public', 'data', 'build.json'),
+  JSON.stringify(build)
+);
 
 console.log(`Assembled the site in ${path.relative(process.cwd(), out)}`);

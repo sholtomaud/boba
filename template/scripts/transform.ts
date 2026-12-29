@@ -32,9 +32,11 @@ export const inlineText = (source: string, read: (file: string) => string) =>
     (_, name, _quote, file) => `const ${name} = ${JSON.stringify(read(file))};`
   );
 
-/** The relative files a built module imports with `import` statements. */
+/** The relative files a built module imports or re-exports from. */
 export const staticImports = (source: string): string[] =>
   Array.from(
-    source.matchAll(/^(?:import|\})[^;'"]*['"](\.[^'"]+)['"]/gm),
+    source.matchAll(
+      /^(?:(?:import|export)\s[^;'"()=]*?\bfrom\s*|import\s*)['"](\.[^'"]+)['"]/gm
+    ),
     (match) => match[1]
   );

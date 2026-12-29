@@ -40,10 +40,11 @@ describe('create-boba-app CLI', () => {
       '.gitignore',
       'index.html',
       'package-lock.json',
-      'postcss.config.js',
       'playwright.config.js',
       'e2e/app.spec.js',
       'scripts/boba.ts',
+      'scripts/build.ts',
+      'scripts/serve.ts',
       'src/main.ts',
       'public/sw.js',
     ]) {

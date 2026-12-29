@@ -30,10 +30,10 @@ image: start ## Build dev container image (node:$(NODE_VERSION)-slim)
 install: start ## Run package installation inside container
 	$(CONTAINER_BIN) run --rm -v $(shell pwd):$(WORKDIR) $(IMAGE_APP) npm install
 
-dev: start ## Start Vite dev server inside container
-	$(CONTAINER_BIN) run --rm -it -p 5173:5173 -v $(shell pwd):$(WORKDIR) --name boba-dev $(IMAGE_APP) npm run dev
+dev: start ## Start the development server inside container
+	$(CONTAINER_BIN) run --rm -it -p 5173:5173 -v $(shell pwd):$(WORKDIR) --name boba-dev $(IMAGE_APP) npm run dev -- -- --host
 
-build-app: start ## Compile optimized static assets (Vite)
+build-app: start ## Write the production build to template/dist
 	$(CONTAINER_BIN) run --rm -v $(shell pwd):$(WORKDIR) $(IMAGE_APP) npm run build
 
 test-unit: start ## Run unit tests inside container

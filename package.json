@@ -3,7 +3,8 @@
   "version": "1.1.0",
   "type": "module",
   "bin": {
-    "create-boba-app": "bin/create-boba-app.js"
+    "create-boba-app": "bin/create-boba-app.js",
+    "boba-migrate": "bin/migrate.js"
   },
   "files": [
     "bin",
@@ -28,14 +29,10 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
-    "@tailwindcss/postcss": "^4.3.2",
     "@types/node": "^26.6.12",
     "oxlint": "^1.99.0",
-    "postcss": "^8.5.35",
     "prettier": "^3.10.3",
-    "tailwindcss": "^4.3.2",
-    "typescript": "^7.1.2",
-    "vite": "^8.4.5"
+    "typescript": "^7.1.2"
   },
   "license": "MIT",
   "description": "Scaffold a Boba app: native Web Components and TypeScript with no framework runtime",

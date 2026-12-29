@@ -53,11 +53,14 @@ describe('boba add <extension>', () => {
   });
 
   test('downloads from a URL', async () => {
-    publish(['src/a.ts'], { 'src/a.ts': 'export const a = 1;\n' });
+    const served = new Map([
+      ['/extensions/demo/extension.json', '{ "files": ["src/a.ts"] }'],
+      ['/extensions/demo/src/a.ts', 'export const a = 1;\n'],
+    ]);
     const server = http.createServer((request, response) => {
-      const file = path.join(tmp, request.url!);
-      if (!fs.existsSync(file)) response.statusCode = 404;
-      response.end(fs.existsSync(file) ? fs.readFileSync(file) : 'Not found');
+      const content = served.get(request.url!);
+      if (content === undefined) response.statusCode = 404;
+      response.end(content);
     });
     await new Promise<void>((resolve) => server.listen(0, resolve));
     const { port } = server.address() as AddressInfo;

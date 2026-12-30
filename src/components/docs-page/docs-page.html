@@ -1,0 +1,262 @@
+<div>
+  <div class="layout">
+    <!-- Contents -->
+    <aside>
+      <div class="side">
+        <div>
+          <h3>Documentation Overview</h3>
+          <nav>
+            <a href="#intro"> Getting Started </a>
+            <a href="#structure"> Project Structure </a>
+            <a href="#components"> BaseComponent & Light DOM </a>
+            <a href="#routing"> Smart Client Routing </a>
+            <a href="#state"> State Management </a>
+            <a href="#deployment"> Build & Production Deployment </a>
+          </nav>
+        </div>
+
+        <div class="note">
+          <div class="note-title">
+            <svg
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            How it runs
+          </div>
+          Tests and the CLI run on Node 26+ with native type stripping. For the
+          browser, two short scripts serve and build the app by removing the
+          types. There is no bundler.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+      <!-- Page Header -->
+      <header>
+        <h1>Documentation</h1>
+        <p class="lead">A guide to building web applications with Boba.</p>
+      </header>
+
+      <!-- Section 1: Quickstart -->
+      <section id="intro">
+        <h2>
+          <span class="number">1</span>
+          Getting Started & Scaffolding
+        </h2>
+
+        <p>
+          The scaffolding CLI copies a small starter app into a new directory:
+          native Web Components, a router and a store, with two short scripts
+          that serve and build it.
+        </p>
+
+        <div class="code">
+          <div class="comment"># Scaffold a new Boba project</div>
+          <div>npx github:sholtomaud/boba my-app</div>
+          <div class="comment"># Navigate and install dependencies</div>
+          <div>cd my-app && npm install</div>
+          <div class="comment"># Start the development server</div>
+          <div>npm start</div>
+        </div>
+
+        <div class="note">
+          <span class="note-title">Note:</span>
+          The development server needs a recent browser: Chrome 155, Firefox 153
+          or Safari 27.3. It reloads the page when you save a file. A production
+          build also runs in Chrome 118, Firefox 146 and Safari 17.4.
+        </div>
+      </section>
+
+      <!-- Section 2: Structure -->
+      <section id="structure">
+        <h2>
+          <span class="number">2</span>
+          Project Architecture & Structure
+        </h2>
+
+        <p>
+          Boba maintains a clean, flat architecture where components, routes,
+          and core utilities are explicitly organized:
+        </p>
+
+        <div class="code">
+          <pre>
+my-app/
+├── index.html              # Main entry HTML file
+├── package.json            # Node.js dependencies & scripts
+├── public/                 # Static files: icons, web manifest, service worker
+├── scripts/                # Development server, build and the boba CLI
+├── src/
+│   ├── main.ts             # Application bootstrapper & route definitions
+│   ├── core/               # Core framework abstractions
+│   │   ├── base-component.ts  # Base web component class
+│   │   ├── store.ts           # EventTarget-backed state store
+│   │   └── router/            # Client-side router engine
+│   ├── components/         # Modular Web Components
+│   ├── services/           # DOM-free logic (API calls, validation)
+│   └── styles/
+│       └── global.css      # Colours, reset & shared classes
+└── e2e/                    # Playwright end-to-end tests
+</pre>
+        </div>
+      </section>
+
+      <!-- Section 3: Web Components -->
+      <section id="components">
+        <h2>
+          <span class="number">3</span>
+          BaseComponent & Light DOM Styling
+        </h2>
+
+        <p>
+          Components inherit from
+          <code>BaseComponent</code>. Components render in the light DOM,
+          without Shadow DOM, so the classes in global.css work in them. A
+          component's own CSS is placed in an <code>@scope</code> rule and
+          applies only inside it; <code>:scope</code> is the element itself.
+        </p>
+
+        <div class="code">
+          <pre><span class="comment">import</span> { BaseComponent } <span class="comment">from</span> <span>'../../core/base-component.ts'</span>;
+
+<span class="comment">const</span> html = <span>`&lt;div class="card"&gt;Hello Boba&lt;/div&gt;`</span>;
+<span class="comment">const</span> css = <span>`:scope { display: block; }`</span>;
+
+<span class="comment">export class</span> DemoComponent <span class="comment">extends</span> BaseComponent {
+  <span class="comment">static</span> tagName = <span>'demo-component'</span>;
+  <span class="comment">constructor</span>() {
+    <span class="comment">super</span>(html, css);
+  }
+}
+
+customElements.define(DemoComponent.tagName, DemoComponent);</pre>
+        </div>
+      </section>
+
+      <!-- Section 4: Routing -->
+      <section id="routing">
+        <h2>
+          <span class="number">4</span>
+          Smart Client-Side Routing
+        </h2>
+
+        <p>
+          The built-in
+          <code>Router</code>
+          provides seamless SPA navigation, dynamic route parameters
+          (<code>:param</code>), and sub-path deployments such as GitHub Pages
+          when the app is built with <code>--base</code>.
+        </p>
+
+        <div class="code">
+          <pre><span class="comment">import</span> { Router } <span class="comment">from</span> <span>'./core/router/router.ts'</span>;
+
+<span class="comment">const</span> router = Router.getInstance();
+router.registerRoute({ path: <span>'/'</span>, component: <span>'home-page'</span> });
+router.registerRoute({ path: <span>'/docs'</span>, component: <span>'docs-page'</span> });
+router.registerRoute({ path: <span>'/user/:name'</span>, component: <span>'user-page'</span> });</pre>
+        </div>
+      </section>
+
+      <!-- Section 5: State -->
+      <section id="state">
+        <h2>
+          <span class="number">5</span>
+          State Management
+        </h2>
+
+        <p>
+          State management uses native browser
+          <code>EventTarget</code>
+          events without standard heavy external state libraries.
+        </p>
+
+        <div class="columns">
+          <div class="card">
+            <h3>Create Store</h3>
+            <code class="example"
+              >export const appStore = new Store({ count: 0 });</code
+            >
+            <p class="muted">
+              Updates state using <code>setState()</code> and emits native
+              change events.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Listen in Components</h3>
+            <code class="example"
+              >appStore.addEventListener('change', ...)</code
+            >
+            <p class="muted">
+              Components subscribe in
+              <code>connected()</code>, unsubscribe in
+              <code>disconnectedCallback()</code>, and update their own DOM on
+              changes.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bind Markup to a Store</h3>
+          <code class="example"
+            >&lt;p data-bind="count"&gt;&lt;/p&gt;<br />init() {
+            this.bind(appStore); }</code
+          >
+          <p class="muted">
+            <code>data-bind</code> names the value an element shows, so there is
+            nothing to update by hand. <code>bind()</code> subscribes and
+            unsubscribes with the component. Attributes and form fields can be
+            bound too: <code>data-bind="disabled:isEmpty"</code>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Keep and Sync Data Offline</h3>
+          <code class="example">npm run boba -- add sync</code>
+          <p class="muted">
+            Copies in an optional <code>SyncedStore</code>: a store that is kept
+            in IndexedDB and sends changes made offline to your server when the
+            connection returns. See
+            <a href="https://github.com/sholtomaud/boba#sync-offline-data"
+              >the README</a
+            >
+            for what the server needs.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 6: Deployment -->
+      <section id="deployment">
+        <h2>
+          <span class="number">6</span>
+          Production Build & Deployment
+        </h2>
+
+        <p>
+          To generate static production assets suitable for GitHub Pages,
+          Netlify, or Vercel, run the production build script:
+        </p>
+
+        <div class="code">
+          <div class="comment"># Write the app to dist/</div>
+          <div>npm run build</div>
+          <div class="comment"># Preview static build locally</div>
+          <div>npm run preview</div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>&copy; Boba Framework. Distributed under the MIT License.</footer>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,111 @@
+<div class="page">
+  <div>
+
+    <!-- Heading -->
+    <div class="intro">
+      <span class="badge">
+        Enterprise Application Demo
+      </span>
+      <h1 class="page-title">
+        To-Do Task Manager
+      </h1>
+      <p class="muted">
+        Declarative state-managed task list built with Boba Store standards.
+      </p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card">
+
+      <!-- Input Row -->
+      <div class="new-task">
+        <input
+          type="text"
+          id="new-task-input"
+          aria-label="New task"
+          placeholder="Add a new task..." class="field"
+          autocomplete="off"
+        />
+        <button
+          id="add-task-btn" class="button"
+        >
+          <svg stroke="currentColor" fill="none" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Add
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="toolbar">
+        <div role="group" aria-label="Filter tasks" class="filters">
+          <button
+            data-filter="all"
+            data-bind="aria-pressed:showingAll" class="filter-btn"
+          >
+            All
+          </button>
+          <button
+            data-filter="active"
+            data-bind="aria-pressed:showingActive" class="filter-btn"
+          >
+            Active <span class="count" data-bind="activeCount"></span>
+          </button>
+          <button
+            data-filter="completed"
+            data-bind="aria-pressed:showingCompleted" class="filter-btn"
+          >
+            Completed
+          </button>
+        </div>
+
+        <button
+          id="clear-completed-btn"
+          data-bind="hidden:noneCompleted"
+        >
+          Clear Completed
+        </button>
+      </div>
+
+      <!-- Task List -->
+      <ul id="task-list"></ul>
+
+      <!-- Empty State -->
+      <div id="empty-state" data-bind="hidden:anyShown" class="muted">
+        <svg stroke="currentColor" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.375M9 18h3.375m1.875-10.125A2.25 2.25 0 0115.75 6H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25H6A2.25 2.25 0 013.75 18V6A2.25 2.25 0 016 3.75h1.5m9 0h-9" />
+        </svg>
+        <p>No tasks found in this view.</p>
+      </div>
+
+      <!-- Task Footer Stats -->
+      <div class="stats muted">
+        <span role="status" data-bind="remainingLabel"></span>
+        <span>Total tasks: <span data-bind="totalCount"></span></span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Task item template, filled in per task by todo-page.ts -->
+<template id="task-item-template">
+  <li>
+    <!-- A native checkbox in its label: focusable, toggled with Space, and
+         announced with the task's text, with no key handling of our own. -->
+    <label class="toggle-task">
+      <input type="checkbox" data-bind="data-id:id checked:completed" class="task-checkbox" />
+      <span data-bind="text" class="task-text"></span>
+    </label>
+
+    <!-- Delete Button -->
+    <button
+      data-bind="data-id:id aria-label:deleteLabel" class="delete-task"
+      title="Delete Task"
+    >
+      <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+      </svg>
+    </button>
+  </li>
+</template>

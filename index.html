@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws:;"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';"
     />
     <meta name="theme-color" content="#0f172a" />
-    <!-- The path the app is served from, set at build time (vite build
-         --base). Relative URLs in the app, such as data/users.json, resolve
+    <!-- The path the app is served from, set at build time (npm run
+         build -- --base /path/). Relative URLs in the app, such as data/users.json, resolve
          from here whatever page is open. -->
     <base href="/boba/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="src/styles/global.css" />
     <title>Boba App</title>
-    <script type="module" crossorigin src="/boba/assets/index-CFdv_BzA.js"></script>
-    <link rel="stylesheet" crossorigin href="/boba/assets/index-Bq13EiEo.css">
-  </head>
+    <script type="module" src="src/main.js"></script>
+  <link rel="modulepreload" href="src/core/router/router.js" /><link rel="modulepreload" href="src/components/nav-page/nav-page.js" /><link rel="modulepreload" href="src/core/base-component.js" /><link rel="modulepreload" href="src/core/bind.js" /></head>
   <body>
     <app-nav></app-nav>
     <div id="router-outlet"></div>

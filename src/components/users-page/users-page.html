@@ -1,0 +1,43 @@
+<div class="page">
+  <div>
+    <div class="intro">
+      <h1 class="page-title">Users</h1>
+      <p class="muted">A form, an API call and a service — with nothing but the platform.</p>
+    </div>
+
+    <div class="card">
+      <!-- The browser validates required/minlength/pattern before "submit" fires. -->
+      <form id="user-form">
+        <input
+          name="name"
+          aria-label="Name"
+          placeholder="Name"
+          required
+          minlength="2"
+          pattern="[\p{L} '\-]+"
+          title="Letters, spaces, apostrophes and hyphens"
+          autocomplete="off"
+          class="field"
+        />
+        <select name="role" aria-label="Role" required class="field">
+          <option value="">Role…</option>
+          <option>Engineer</option>
+          <option>Designer</option>
+          <option>Maintainer</option>
+        </select>
+        <button class="button">Add user</button>
+      </form>
+
+      <p id="user-status" role="status" class="muted"></p>
+
+      <ul id="user-list"></ul>
+
+      <template id="user-item-template">
+        <li>
+          <a class="user-link"></a>
+          <span class="user-role muted"></span>
+        </li>
+      </template>
+    </div>
+  </div>
+</div>

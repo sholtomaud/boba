@@ -1,0 +1,161 @@
+:scope {
+  display: block;
+}
+
+.page > div {
+  max-width: 64rem;
+}
+
+header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--boba-secondary);
+  background: var(--boba-surface);
+  border: 1px solid var(--boba-border);
+  border-radius: 1rem;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 7vw, 3rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  max-width: 48rem;
+  margin: 0 auto;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--boba-secondary);
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+h3,
+h4,
+h5 {
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.strengths {
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  margin-bottom: 4rem;
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+section {
+  margin-bottom: 4rem;
+
+  > h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.5rem;
+  background: var(--boba-border);
+  border-radius: 0.5rem;
+}
+
+svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+}
+
+.summary {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--boba-secondary);
+  border-top: 1px solid var(--boba-border);
+}
+
+.panel {
+  padding: 1.25rem;
+  background: var(--boba-bg);
+  border: 1px solid var(--boba-border);
+  border-radius: 0.5rem;
+
+  ul {
+    padding-left: 1rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    list-style: disc;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.good {
+  border-color: #10b981;
+}
+
+.bad {
+  border-color: #f43f5e;
+}
+
+footer {
+  text-align: center;
+  padding-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--boba-text-muted);
+  border-top: 1px solid var(--boba-border);
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+
+  a {
+    text-decoration: none;
+  }
+}

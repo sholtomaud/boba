@@ -1,0 +1,138 @@
+:scope {
+  display: block;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--boba-secondary);
+  border: 1px solid var(--boba-border);
+  border-radius: 1rem;
+}
+
+.new-task {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+
+  .field {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--boba-border);
+}
+
+.filters {
+  display: flex;
+  padding: 0.25rem;
+  border: 1px solid var(--boba-border);
+  border-radius: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.375rem 0.75rem;
+  font-weight: 500;
+  color: var(--boba-text-muted);
+  border-radius: 0.375rem;
+
+  &[aria-pressed='true'] {
+    color: var(--boba-button-text);
+    background: var(--boba-button-bg);
+  }
+}
+
+.count {
+  margin-left: 0.25rem;
+  font-size: 0.6875rem;
+}
+
+#clear-completed-btn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--boba-danger);
+}
+
+#empty-state {
+  padding: 2.5rem 0;
+  text-align: center;
+
+  svg {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 0.75rem;
+  }
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem;
+  background: var(--boba-field-bg);
+  border: 1px solid var(--boba-border);
+  border-radius: 0.5rem;
+
+  & + & {
+    margin-top: 0.75rem;
+  }
+}
+
+.toggle-task {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.task-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #16a34a;
+
+  &:checked + .task-text {
+    font-weight: 400;
+    text-decoration: line-through;
+    color: var(--boba-text-muted);
+  }
+}
+
+.delete-task {
+  padding: 0.375rem;
+  color: var(--boba-text-muted);
+
+  &:hover {
+    color: var(--boba-danger);
+  }
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--boba-border);
+}

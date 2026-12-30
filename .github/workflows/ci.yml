@@ -2,9 +2,9 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [1.x]
   pull_request:
-    branches: [main]
+    branches: [1.x]
   workflow_dispatch:
 
 permissions:
@@ -123,8 +123,9 @@ jobs:
         with:
           fail-on-severity: high
 
+  # Never from 1.x: the website is the one built from main.
   merge-pages:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-26.04
     concurrency:
@@ -181,8 +182,9 @@ jobs:
         with:
           path: ${{ runner.temp }}/pages-site
 
+  # Never from 1.x: the website is the one built from main.
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -199,9 +201,9 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-  # Keeps a release pull request open from Conventional Commit titles on main.
+  # Keeps a release pull request open from Conventional Commit titles on 1.x.
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/1.x'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -209,6 +211,16 @@ jobs:
       pull-requests: write
     steps:
       - name: Run Release Please
+        id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           release-type: node
+          target-branch: 1.x
+
+      # GitHub marks the newest release as "Latest"; that should stay 2.x.
+      - name: Keep "Latest" on the newest major version
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --latest=false

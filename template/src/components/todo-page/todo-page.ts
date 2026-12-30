@@ -1,8 +1,8 @@
 import { BaseComponent } from '../../core/base-component.ts';
 import { fillTemplate } from '../../core/bind.ts';
 import { Store } from '../../core/store.ts';
-import template from './todo-page.html?raw';
-import style from './todo-page.css?raw';
+import template from './todo-page.html' with { type: 'text' };
+import style from './todo-page.css' with { type: 'text' };
 
 interface Task {
   id: number;

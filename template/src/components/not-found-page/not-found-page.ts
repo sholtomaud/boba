@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../core/base-component.ts';
-import template from './not-found-page.html?raw';
-import style from './not-found-page.css?raw';
+import template from './not-found-page.html' with { type: 'text' };
+import style from './not-found-page.css' with { type: 'text' };
 
 /** Shown by the router when no route matches (see `router.notFound`). */
 export class NotFoundPageComponent extends BaseComponent {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254",
+  "rootSha256": "761a0fe2d6a2e41150693cde7b6c503a55dfc3c9b48df2945c0cebfdc3d7ce7a",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -49,9 +49,29 @@
       "sha256": "b12074b5e7dcdf58e6a211638229158c0506bfa5b817fac7e9fe8ef5beef382c"
     },
     {
+      "path": "template/e2e/data-bind.spec.js",
+      "zone": "tests",
+      "sha256": "83920eaf25a5dec46e97ece83afad9b54165783769ccda4daef79e34964e5b5b"
+    },
+    {
+      "path": "template/e2e/navigation.spec.js",
+      "zone": "tests",
+      "sha256": "d7d7e38b8ba0b9573ef0901d4373a776a4a60ee72034fc5b0517e19607330034"
+    },
+    {
+      "path": "template/e2e/offline.spec.js",
+      "zone": "tests",
+      "sha256": "d0d7c4cfd24080a70ae6640bca5ab0ae51935ae1b394bfd8e211ddd4bbd58a10"
+    },
+    {
       "path": "template/e2e/script-load.spec.js",
       "zone": "tests",
       "sha256": "90b75b4923bd6f4d5c828265846faff8b1b29b0092862cc8dad5c907b9fa3433"
+    },
+    {
+      "path": "template/e2e/service-worker.spec.js",
+      "zone": "tests",
+      "sha256": "9ce737ad3bf4ae31721de5c37a04595d65637f0056add881eedb785c1e2ca855"
     },
     {
       "path": "template/e2e/subpath.spec.js",
@@ -59,9 +79,39 @@
       "sha256": "cba7b32e1d80894f466ba8c13d0f920aa0d24ce20fe9307b65e76abeb32bc53d"
     },
     {
+      "path": "template/e2e/todo-accessibility.spec.js",
+      "zone": "tests",
+      "sha256": "59f8007283a8802b612b6a611ab2f3353bae38c883ee5c9fef6a2a1b41c03dea"
+    },
+    {
       "path": "template/scripts/boba.test.ts",
       "zone": "tests",
       "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
+    },
+    {
+      "path": "template/scripts/build.test.ts",
+      "zone": "tests",
+      "sha256": "b810f5dd8257acab9aea95c4db5f893f95224476fd3f805fd1b3f50c5faa2ad8"
+    },
+    {
+      "path": "template/scripts/extensions.test.ts",
+      "zone": "tests",
+      "sha256": "8b4fa34fbb2408d70d00b4babc24fcc889bd66e3d6ae66f0e9646deecd4f20b6"
+    },
+    {
+      "path": "template/scripts/routes.test.ts",
+      "zone": "tests",
+      "sha256": "2091e0f40f95430bee25c50248f26b5d0f5762afde0b7220012dba32ca95534f"
+    },
+    {
+      "path": "template/src/core/bind.test.ts",
+      "zone": "tests",
+      "sha256": "bdf4d8832b57d09640a3322a51cf94cfe9cdc5a53805748afd0181fca92cfeeb"
+    },
+    {
+      "path": "template/src/core/router/router-navigation.test.ts",
+      "zone": "tests",
+      "sha256": "c2e37d358ddb0310a6484e0b5784211adfe1cc916f23775f927f642ea78733cf"
     },
     {
       "path": "template/src/core/router/router.test.ts",
@@ -81,17 +131,27 @@
     {
       "path": "template/tsconfig.json",
       "zone": "harness",
-      "sha256": "8456d14006791d7427626907ca43a6e1ca45aab55600ac77cc5e82a5e720b5e3"
+      "sha256": "3e99163e1698d6d434fb5a0354eff4a8fb39db034bf7f063db6f2efc2fc8498e"
     },
     {
       "path": "test/cli.test.ts",
       "zone": "tests",
-      "sha256": "c770d5258966efd4d295bbf15c675d98ba585a12bf6c25a1038b2b0161e86673"
+      "sha256": "142c3da8b2c91730ad4ab7d35dcb64f5358c65364bf4256b074fe0ae67035535"
     },
     {
       "path": "test/containerized-tooling.test.ts",
       "zone": "tests",
       "sha256": "368b5c6af029d351607f5f69e1fb03fa9380be8a7ec86db650a5286dfd267c2c"
+    },
+    {
+      "path": "test/extensions.test.ts",
+      "zone": "tests",
+      "sha256": "c335e727f64461b30aaeceb111d14760ff57f9ef4f8d8dcf49c34d5609de9fe4"
+    },
+    {
+      "path": "test/migrate.test.ts",
+      "zone": "tests",
+      "sha256": "8fb4b2f058d14a530527177dc1ad07746e2bf9697d78c306d179827f532bb470"
     },
     {
       "path": "uplift.config.json",

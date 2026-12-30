@@ -1,3 +1,16 @@
-:host {
+:scope {
   display: block;
+}
+
+.card {
+  text-align: center;
+}
+
+.muted {
+  margin: 0.25rem 0 1.5rem;
+}
+
+a {
+  font-size: 0.875rem;
+  font-weight: 600;
 }

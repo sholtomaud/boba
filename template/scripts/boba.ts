@@ -37,8 +37,8 @@ export function generateComponent(root: string, name: string): string[] {
       root,
       `${dir}/${name}.ts`,
       `import { BaseComponent } from '../../core/base-component.ts';
-import template from './${name}.html?raw';
-import style from './${name}.css?raw';
+import template from './${name}.html' with { type: 'text' };
+import style from './${name}.css' with { type: 'text' };
 
 export class ${className} extends BaseComponent {
   static tagName = '${name}';
@@ -56,7 +56,7 @@ if (!customElements.get(${className}.tagName)) {
 `
     ),
     write(root, `${dir}/${name}.html`, `<h1>${name}</h1>\n`),
-    write(root, `${dir}/${name}.css`, `:host {\n  display: block;\n}\n`),
+    write(root, `${dir}/${name}.css`, `:scope {\n  display: block;\n}\n`),
   ];
 }
 

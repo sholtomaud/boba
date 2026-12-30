@@ -14,7 +14,7 @@
  * that isn't among the values leaves the element as it is.
  *
  * To style an element by a value, bind an attribute and select on it: with
- * `data-done:completed`, use `[data-done]` in CSS or Tailwind's `data-done:`.
+ * `data-done:completed`, use `[data-done]` in CSS.
  */
 
 export interface Binding {

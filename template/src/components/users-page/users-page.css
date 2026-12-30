@@ -1,3 +1,37 @@
-:host {
+:scope {
   display: block;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  input {
+    flex: 1 1 12rem;
+  }
+}
+
+#user-status {
+  min-height: 1.25rem;
+  margin: 0.5rem 0 1rem;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+
+  & + & {
+    border-top: 1px solid var(--boba-border);
+  }
+}
+
+.user-link {
+  font-weight: 600;
+}
+
+.user-role {
+  font-family: monospace;
 }

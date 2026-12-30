@@ -1,6 +1,6 @@
 import { BaseComponent } from '../../core/base-component.ts';
-import template from './user-page.html?raw';
-import style from './user-page.css?raw';
+import template from './user-page.html' with { type: 'text' };
+import style from './user-page.css' with { type: 'text' };
 
 export class UserPageComponent extends BaseComponent {
   static tagName = 'user-page';

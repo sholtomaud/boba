@@ -4,8 +4,8 @@ import {
   validateUser,
   type User,
 } from '../../services/user-service.ts';
-import template from './users-page.html?raw';
-import style from './users-page.css?raw';
+import template from './users-page.html' with { type: 'text' };
+import style from './users-page.css' with { type: 'text' };
 
 /**
  * Loads users through a service, lists them, and adds new ones from a form.

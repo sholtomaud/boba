@@ -92,20 +92,18 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npm run dev -- --port 5173 --strictPort',
+      command: 'npm run dev -- --port 5173',
       url: 'http://localhost:5173',
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: 'npm run build && npm run preview -- --port 3000 --strictPort',
+      command: 'npm run build && npm run preview -- --port 3000',
       url: 'http://localhost:3000',
       reuseExistingServer: !process.env.CI,
     },
     {
-      // Vite 8.4+ allows one preview server per project and mode, so this one
-      // needs a mode of its own to run beside the server above.
       command:
-        'npm run build -- --base /sub/path/ --outDir dist-subpath && npm run preview -- --base /sub/path/ --outDir dist-subpath --port 3001 --strictPort --mode subpath',
+        'npm run build -- --base /sub/path/ --outDir dist-subpath && node scripts/serve.ts --dist dist-subpath --base /sub/path/ --port 3001',
       url: 'http://localhost:3001/sub/path/',
       reuseExistingServer: !process.env.CI,
     },

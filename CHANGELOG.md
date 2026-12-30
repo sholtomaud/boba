@@ -2,6 +2,17 @@
 
 Notable changes to Boba. Versions follow [Semantic Versioning](https://semver.org); what counts as the public API is described under [Stability and Upgrades](README.md#stability-and-upgrades).
 
+## [2.0.0](https://github.com/sholtomaud/boba/compare/v1.1.0...v2.0.0) (2026-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* finish the move off Vite and Tailwind
+
+### Features
+
+* finish the move off Vite and Tailwind ([6741c7a](https://github.com/sholtomaud/boba/commit/6741c7a44a6eaa15f381de8ef0f939c61db1b600))
+
 ## [1.1.0](https://github.com/sholtomaud/boba/compare/v1.0.2...v1.1.0) (2026-12-29)
 
 

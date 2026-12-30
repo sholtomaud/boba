@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:35:40Z",
+  "generated_at": "2026-12-30T19:36:51Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "readiness": {
@@ -130,7 +130,7 @@
       "impact": "high",
       "blocks_autonomy": true,
       "status": "pass",
-      "evidence": "Found 21 automated test file(s) across 118 repository files.",
+      "evidence": "Found 23 automated test file(s) across 127 repository files.",
       "why": "Autonomous edits without automated tests cannot be verified deterministically.",
       "recommendation": "",
       "verify_command": "npm test",
@@ -354,7 +354,7 @@
       "impact": "low",
       "blocks_autonomy": false,
       "status": "pass",
-      "evidence": "Detected 28 agent-attributed PR(s) or issue resolution(s).",
+      "evidence": "Detected 30 agent-attributed PR(s) or issue resolution(s).",
       "why": "Measures whether AI agents actually reduce backlog and maintain quality over time.",
       "recommendation": "",
       "verify_command": "node ../agentic-uplift/src/cli.ts query status.pulls --repo .",

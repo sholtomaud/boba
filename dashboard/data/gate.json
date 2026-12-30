@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-30T06:35:40Z",
+  "evaluated_at": "2026-12-30T19:36:51Z",
   "repository": "sholtomaud/boba",
   "decision": {
     "proceed": false,
@@ -11,7 +11,7 @@
   "constraints": {
     "proof_seal_ok": true,
     "require_proof_seal": true,
-    "open_agent_prs": 0,
+    "open_agent_prs": 1,
     "max_open_agent_prs": 2,
     "ci_failing_now": [],
     "agentic_monthly_spend": 0,

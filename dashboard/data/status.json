@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:35:40Z",
+  "generated_at": "2026-12-30T19:36:51Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
-  "run_url": "https://github.com/sholtomaud/boba/actions/runs/52695864016",
+  "run_url": "https://github.com/sholtomaud/boba/actions/runs/52825007209",
   "summary": {
     "autonomy": "autonomous-ready",
     "readiness_score": 97,
@@ -21,28 +21,28 @@
       "JavaScript",
       "TypeScript"
     ],
-    "file_count": 118,
-    "test_file_count": 21,
+    "file_count": 127,
+    "test_file_count": 23,
     "zero_runtime_deps": true
   },
   "issues": {
-    "open": 4,
+    "open": 3,
     "closed": 29,
     "closed_by_agent": 7,
-    "closed_by_human": 22,
-    "closed_agent_assisted": 0,
+    "closed_by_human": 21,
+    "closed_agent_assisted": 1,
     "opened_by_agent": 11,
     "fix_referenced": 27,
-    "doom_loop_ratio_7d": 1.8,
-    "agent_resolution_share": 0.241
+    "doom_loop_ratio_7d": 1.5,
+    "agent_resolution_share": 0.276
   },
   "pulls": {
-    "open": 0,
-    "merged": 90,
-    "open_agent_prs": 0,
+    "open": 2,
+    "merged": 89,
+    "open_agent_prs": 1,
     "merged_agent_prs": 0,
-    "merged_assisted_prs": 21,
-    "merged_human_prs": 69,
+    "merged_assisted_prs": 22,
+    "merged_human_prs": 67,
     "median_hours_to_merge": 0.3
   },
   "attribution": {
@@ -53,7 +53,7 @@
       "pull requests: author login, body trailers, squash merge commit",
       "commits: structured author, Co-Authored-By/Assisted-by/Generated-by trailers, closing references"
     ],
-    "issues_sampled": 33,
+    "issues_sampled": 32,
     "pulls_sampled": 100,
     "commits_sampled": 100,
     "caveat": "Lower bound: only the most recent 100 issues, pull requests, and default-branch commits are sampled, and agent work without an agent account, attribution trailer, commit author, or opener disclosure is counted as human. All figures are measured from GitHub records, not modeled."
@@ -65,7 +65,7 @@
     "failing_workflows": []
   },
   "delivery": {
-    "releases_30d": 3,
+    "releases_30d": 2,
     "deployment_frequency_band": "medium",
     "median_lead_time_hours": 0.3,
     "lead_time_band": "elite"
@@ -120,11 +120,11 @@
   },
   "proof": {
     "ok": true,
-    "root_sha256": "64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254",
-    "locked_files": 18,
+    "root_sha256": "761a0fe2d6a2e41150693cde7b6c503a55dfc3c9b48df2945c0cebfdc3d7ce7a",
+    "locked_files": 30,
     "violations_count": 0,
     "changelog_valid": true,
-    "changelog_entries": 2
+    "changelog_entries": 3
   },
   "endpoints": {
     "status": "data/status.json",

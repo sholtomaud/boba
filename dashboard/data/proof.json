@@ -1,36 +1,25 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T06:35:40Z",
+  "checked_at": "2026-12-30T19:36:51Z",
   "ok": true,
   "source": "local:proof-lock.json",
-  "root_sha256": "64974ae785eea6a0474e78c85dc55d685d706671561e2cb2dffec643d4db2254",
-  "locked_files": 18,
+  "root_sha256": "761a0fe2d6a2e41150693cde7b6c503a55dfc3c9b48df2945c0cebfdc3d7ce7a",
+  "locked_files": 30,
   "harness_files": 7,
-  "test_files": 11,
+  "test_files": 23,
   "metric_floors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
     "minArchRules": 9,
     "maxSkippedTests": 0
   },
-  "added_test_files": [
-    "template/e2e/data-bind.spec.js",
-    "template/e2e/navigation.spec.js",
-    "template/e2e/service-worker.spec.js",
-    "template/e2e/todo-accessibility.spec.js",
-    "template/scripts/extensions.test.ts",
-    "template/scripts/routes.test.ts",
-    "template/src/core/bind.test.ts",
-    "template/src/core/router/router-navigation.test.ts",
-    "test/extensions.test.ts",
-    "test/playwright-servers.test.ts"
-  ],
+  "added_test_files": [],
   "authorized_changes": [],
   "violations": [],
   "changelog": {
     "valid": true,
-    "count": 2,
-    "head_attestation": "2e404f8d0eb5a2fc00fb081bb82e8ec686a87c5df709be047130498f3f0d3132",
+    "count": 3,
+    "head_attestation": "e8e63b15bb19fa83f6cb7efffc31e5dd8dff436e43306012fc7a5cbda53df717",
     "errors": []
   }
 }

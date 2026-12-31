@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T19:36:51Z",
+  "generated_at": "2026-12-31T06:29:37Z",
   "repository": "sholtomaud/boba",
   "mode": "github",
   "price_table": {
@@ -281,19 +281,19 @@
   },
   "compliance": {
     "people": {
-      "prs": 67,
-      "conventional_title": 0.313,
-      "links_issue": 0.388,
+      "prs": 68,
+      "conventional_title": 0.324,
+      "links_issue": 0.368,
       "attributed": null,
-      "touches_tests": 0.154,
+      "touches_tests": 0.167,
       "ci_green_first_push": null
     },
     "agents": {
-      "prs": 22,
-      "conventional_title": 0.773,
-      "links_issue": 0.273,
+      "prs": 23,
+      "conventional_title": 0.783,
+      "links_issue": 0.261,
       "attributed": 1,
-      "touches_tests": 0.412,
+      "touches_tests": 0.389,
       "ci_green_first_push": null
     }
   },
@@ -306,14 +306,14 @@
       },
       "measured_spent": null,
       "pace_per_day": {
-        "low": 4.75,
-        "high": 19
+        "low": 4.6,
+        "high": 18.39
       },
       "projected_month_end": {
-        "low": 147.25,
-        "high": 589
+        "low": 142.5,
+        "high": 570
       },
-      "days_elapsed": 30,
+      "days_elapsed": 31,
       "days_in_month": 31
     },
     "agentic": {
@@ -324,14 +324,14 @@
       },
       "measured_spent": 0,
       "pace_per_day": {
-        "low": 0.32,
-        "high": 3.2
+        "low": 0.31,
+        "high": 3.1
       },
       "projected_month_end": {
-        "low": 9.92,
-        "high": 99.2
+        "low": 9.6,
+        "high": 96
       },
-      "days_elapsed": 30,
+      "days_elapsed": 31,
       "days_in_month": 31
     }
   },
@@ -351,7 +351,7 @@
   },
   "payoff": [
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "readiness_score": 97,
       "monthly_savings": {
         "low": 189,
